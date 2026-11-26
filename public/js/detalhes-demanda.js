@@ -51,7 +51,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     try {
       const response = await fetch(`/api/demands/${demandId}`);
       if (!response.ok) throw new Error('Demanda não encontrada.');
-      
+
       const d = await response.json();
       dadosDemandaAtual = d;
 
@@ -71,6 +71,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   // --- 2. BUSCAR ORDENS DE SERVIÇO (OS) DESTA DEMANDA ---
+
   async function carregarOSs() {
     try {
       const response = await fetch(`/api/demands/${demandId}/os`);
@@ -81,27 +82,51 @@ document.addEventListener('DOMContentLoaded', async () => {
         return;
       }
 
-      osTableBody.innerHTML = oss.map(os => `
-        <tr>
-          <td><a href="/detalhes-os.html?id=${os.id}" style="color: var(--primary); font-weight: bold; text-decoration: none;">#OS-${os.id}</a></td>
-          <td><span style="font-weight: 600; color: var(--primary);">${os.specialty}</span></td>
-          <td>${os.instructions || 'Nenhuma instrução adicional.'}</td>
-          <td>${new Date(os.created_at).toLocaleString('pt-BR')}</td>
-          <td>${os.status}</td>
-          <td style="display: flex; gap: 8px;">
-            <a href="detalhes-os.html?id=${os.id}" class="btn-ghost-sm" style="padding: 6px 12px; text-decoration: none; background: rgba(255,255,255,0.05);">Editar OS</a>
-            <button onclick='imprimirOS(${JSON.stringify(os)})' class="btn-ghost-sm" style="background: var(--primary); color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer;">
-              Imprimir
-            </button>
-          </td>
-        </tr>
-      `).join('');
+      osTableBody.innerHTML = oss.map((os, index) => `
+      <tr>
+        <td>
+          <a href="/detalhes-os.html?id=${escapeHTML(encodeURIComponent(os.id))}"
+             style="color: var(--primary); font-weight: bold; text-decoration: none;">
+            #OS-${escapeHTML(os.id)}
+          </a>
+        </td>
+        <td>
+          <span style="font-weight: 600; color: var(--primary);">
+            ${escapeHTML(os.specialty)}
+          </span>
+        </td>
+        <td>${escapeHTML(os.instructions || 'Nenhuma instrução adicional.')}</td>
+        <td>${escapeHTML(new Date(os.created_at).toLocaleString('pt-BR'))}</td>
+        <td>${escapeHTML(os.status)}</td>
+        <td style="display: flex; gap: 8px;">
+          <a href="detalhes-os.html?id=${escapeHTML(encodeURIComponent(os.id))}"
+             class="btn-ghost-sm"
+             style="padding: 6px 12px; text-decoration: none; background: rgba(255,255,255,0.05);">
+            Editar OS
+          </a>
+          <button type="button"
+                  data-os-index="${index}"
+                  class="btn-ghost-sm"
+                  style="background: var(--primary); color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer;">
+            Imprimir
+          </button>
+        </td>
+      </tr>
+    `).join('');
+
+      osTableBody.querySelectorAll('button[data-os-index]').forEach(button => {
+        button.addEventListener('click', () => {
+          const index = Number(button.dataset.osIndex);
+          window.imprimirOS(oss[index]);
+        });
+      });
 
     } catch (error) {
       console.error(error);
       osTableBody.innerHTML = `<tr><td colspan="6" class="text-center text-muted">Erro ao carregar Ordens de Serviço.</td></tr>`;
     }
   }
+
 
   // --- 3. CRIAR NOVA OS ---
   osForm.addEventListener('submit', async (e) => {
@@ -130,7 +155,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   // --- 4. FUNÇÃO DE IMPRESSÃO ---
-  window.imprimirOS = function(os) {
+  window.imprimirOS = function (os) {
     document.getElementById('pDemandId').textContent = dadosDemandaAtual.id;
     document.getElementById('pDemandDate').textContent = new Date(dadosDemandaAtual.created_at).toLocaleDateString('pt-BR');
     document.getElementById('pLocation').textContent = dadosDemandaAtual.location;

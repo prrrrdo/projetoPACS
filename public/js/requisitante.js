@@ -32,24 +32,37 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('reqUnit').value = user.unidade;
   document.getElementById('reqDepartment').value = user.setor || 'N/A';
 
+
   async function carregarDemandas() {
     try {
       const response = await fetch(`/api/demands/user/${user.id}`);
       const demands = await response.json();
+
       if (!response.ok) throw new Error(demands.error || 'Erro ao consultar solicitações.');
+
       if (!demands.length) {
         demandsTableBody.innerHTML = '<tr><td colspan="5" class="text-center text-muted">Nenhuma demanda registrada recentemente.</td></tr>';
         return;
       }
+
       demandsTableBody.innerHTML = demands.map(d => `
-        <tr><td><strong>#${d.id}</strong></td><td>${d.location}</td><td>${d.description}</td>
-        <td>${new Date(d.created_at).toLocaleDateString('pt-BR')}</td>
-        <td><span style="color: var(--primary); font-weight: 600;">${d.status}</span></td></tr>`).join('');
+      <tr>
+        <td><strong>#${escapeHTML(d.id)}</strong></td>
+        <td>${escapeHTML(d.location)}</td>
+        <td>${escapeHTML(d.description)}</td>
+        <td>${escapeHTML(new Date(d.created_at).toLocaleDateString('pt-BR'))}</td>
+        <td>
+          <span style="color: var(--primary); font-weight: 600;">${escapeHTML(d.status)}</span>
+        </td>
+      </tr>
+    `).join('');
+
     } catch (error) {
       console.error(error);
-      demandsTableBody.innerHTML = `<tr><td colspan="5" class="text-center text-muted">${error.message}</td></tr>`;
+      demandsTableBody.innerHTML = `<tr><td colspan="5" class="text-center text-muted">${escapeHTML(error.message)}</td></tr>`;
     }
   }
+
 
   carregarDemandas();
 

@@ -35,7 +35,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     // --- CONTROLE DE CAMPOS CONDICIONAIS NA TELA ---
-    window.verificarCamposDinamicos = function() {
+    window.verificarCamposDinamicos = function () {
         const status = document.getElementById('osStatus').value;
         const pendenciaContainer = document.getElementById('pendenciaContainer');
         const anexoContainer = document.getElementById('anexoContainer');
@@ -72,6 +72,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     // --- CARREGAR HISTÓRICO DE AUDITORIA (TIMELINE) ---
+
     async function carregarHistoricoOS() {
         const timelineContainer = document.getElementById('timelineContainer');
         if (!timelineContainer) return;
@@ -86,26 +87,27 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
 
             timelineContainer.innerHTML = historicos.map(h => `
-                <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); padding: 12px 16px; border-radius: 8px; display: flex; justify-content: space-between; align-items: flex-start;">
-                    <div>
-                        <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 4px;">
-                            <span style="background: var(--primary); color: white; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 600;">${h.new_status}</span>
-                            <span style="color: var(--text-muted); font-size: 13px;">(Anterior: ${h.previous_status || 'Início'})</span>
-                        </div>
-                        <p style="font-size: 14px; margin-top: 4px;">${h.observations || 'Sem observações adicionais.'}</p>
-                        <small style="color: var(--text-muted); display: block; margin-top: 6px;">Responsável: <strong>${h.changed_by}</strong></small>
+            <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); padding: 12px 16px; border-radius: 8px; display: flex; justify-content: space-between; align-items: flex-start;">
+                <div>
+                    <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 4px;">
+                        <span style="background: var(--primary); color: white; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 600;">${escapeHTML(h.new_status)}</span>
+                        <span style="color: var(--text-muted); font-size: 13px;">(Anterior: ${escapeHTML(h.previous_status || 'Início')})</span>
                     </div>
-                    <div style="text-align: right; font-size: 12px; color: var(--text-muted);">
-                        ${new Date(h.created_at).toLocaleString('pt-BR')}
-                    </div>
+                    <p style="font-size: 14px; margin-top: 4px;">${escapeHTML(h.observations || 'Sem observações adicionais.')}</p>
+                    <small style="color: var(--text-muted); display: block; margin-top: 6px;">Responsável: <strong>${escapeHTML(h.changed_by)}</strong></small>
                 </div>
-            `).join('');
+                <div style="text-align: right; font-size: 12px; color: var(--text-muted);">
+                    ${escapeHTML(new Date(h.created_at).toLocaleString('pt-BR'))}
+                </div>
+            </div>
+        `).join('');
 
         } catch (error) {
             console.error('Erro ao carregar histórico:', error);
             timelineContainer.innerHTML = `<p class="text-muted" style="color: #ef4444;">Erro ao carregar a linha do tempo de auditoria.</p>`;
         }
     }
+
 
     // --- CARREGAR DADOS DA OS ---
     async function carregarDetalhesOS() {
@@ -129,7 +131,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             // Preenche os campos de formulário com os dados salvos
             document.getElementById('osStatus').value = os.status || 'Aberta';
-            
+
             if (document.getElementById('osPriority')) {
                 document.getElementById('osPriority').value = os.priority || 'MEDIA';
             }
@@ -167,23 +169,23 @@ document.addEventListener('DOMContentLoaded', async () => {
         const priority = document.getElementById('osPriority') ? document.getElementById('osPriority').value : 'MEDIA';
         const pending_reason = document.getElementById('osPendingReason') ? document.getElementById('osPendingReason').value : null;
         const attachment_url = document.getElementById('osAttachmentUrl') ? document.getElementById('osAttachmentUrl').value.trim() : null;
-        
+
         const completed_at = document.getElementById('osCompletedAt').value;
         const execution_notes = document.getElementById('osExecutionNotes').value.trim();
         const materials_used = document.getElementById('osMaterials').value.trim();
         const contrato_id = document.getElementById('osContratoSelect') ? document.getElementById('osContratoSelect').value : null;
-try {
+        try {
             const response = await fetch(`/api/os/${osId}`, {
                 method: 'PATCH',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ 
-                    status, 
+                body: JSON.stringify({
+                    status,
                     priority,
                     pending_reason,
                     attachment_url,
-                    completed_at, 
-                    execution_notes, 
-                    materials_used, 
+                    completed_at,
+                    execution_notes,
+                    materials_used,
                     contrato_id
                 })
             });
