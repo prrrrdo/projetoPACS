@@ -1,4 +1,29 @@
-.env
+
+# Dependências
 node_modules/
+
+# Variáveis de ambiente e credenciais
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
 npm-debug.log*
+logs/
+
+# Arquivos do sistema operacional
 .DS_Store
+Thumbs.db
+
+# Backups do banco de dados
+*.backup
+*.dump
+/pacs_db.sql
+/backups/
+
+# Versões antigas do código
+/server-antes-das-rotas.js
+
+# Cobertura de testes
+coverage/

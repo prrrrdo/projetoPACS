@@ -1,0 +1,42 @@
+
+# Dependências locais
+node_modules/
+
+# Controle de versão
+.git/
+.gitignore
+
+# Variáveis de ambiente e credenciais
+.env
+.env.*
+
+# Logs
+*.log
+npm-debug.log*
+logs/
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
+
+# Configurações de editores
+.vscode/
+.idea/
+
+# Backups do banco de dados
+*.backup
+*.dump
+pacs_db.sql
+backups/
+
+# Versões antigas do código
+server-antes-das-rotas.js
+
+# Testes e cobertura
+coverage/
+
+# Documentação e configuração de infraestrutura
+README.md
+Dockerfile
+docker-compose.yml
+.dockerignore
