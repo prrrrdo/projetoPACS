@@ -21,18 +21,66 @@ async function register(req, res) {
         matricula,
         email,
         senha,
-        unidade
+        cargo,
+        unidade,
+        setor,
+        ramal
     } = req.body || {};
 
-    if (!nome || !matricula || !email || !senha || !unidade) {
+    const obrigatorios = [
+        { campo: 'Nome', valor: nome, max: 150 },
+        { campo: 'Matrícula', valor: matricula, max: 50 },
+        { campo: 'E-mail', valor: email, max: 150 },
+        { campo: 'Unidade', valor: unidade, max: 50 }
+    ];
+
+    for (const { campo, valor, max } of obrigatorios) {
+        if (typeof valor !== 'string' || !valor.trim()) {
+            return res.status(400).json({
+                error: `${campo} deve ser um texto válido.`
+            });
+        }
+
+        if ([...valor].length > max) {
+            return res.status(400).json({
+                error: `${campo} deve ter no máximo ${max} caracteres.`
+            });
+        }
+    }
+
+    const opcionais = [
+        { campo: 'Cargo', valor: cargo, max: 100 },
+        { campo: 'Setor', valor: setor, max: 100 },
+        { campo: 'Ramal', valor: ramal, max: 20 }
+    ];
+
+    for (const { campo, valor, max } of opcionais) {
+        if (valor === undefined || valor === null) {
+            continue;
+        }
+
+        if (typeof valor !== 'string' || [...valor].length > max) {
+            return res.status(400).json({
+                error: `${campo} deve ser um texto de até ${max} caracteres.`
+            });
+        }
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         return res.status(400).json({
-            error: 'Preencha nome, matrícula, e-mail, senha e unidade.'
+            error: 'Informe um e-mail válido.'
         });
     }
 
-    if (String(senha).length < 8) {
+    if (typeof senha !== 'string' || senha.length < 8 || !senha.trim()) {
         return res.status(400).json({
-            error: 'A senha deve ter pelo menos 8 caracteres.'
+            error: 'A senha deve ter pelo menos 8 caracteres e não pode conter apenas espaços.'
+        });
+    }
+
+    if (Buffer.byteLength(senha, 'utf8') > 72) {
+        return res.status(400).json({
+            error: 'A senha deve ter no máximo 72 bytes.'
         });
     }
 
@@ -62,9 +110,15 @@ async function register(req, res) {
 async function login(req, res) {
     const { identifier, senha } = req.body || {};
 
-    if (!identifier || !senha) {
+    if (
+        typeof identifier !== 'string' ||
+        !identifier.trim() ||
+        [...identifier].length > 150 ||
+        typeof senha !== 'string' ||
+        !senha.length
+    ) {
         return res.status(400).json({
-            error: 'Informe matrícula/e-mail e senha.'
+            error: 'Informe matrícula/e-mail e senha válidos.'
         });
     }
 
