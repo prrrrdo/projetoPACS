@@ -1,12 +1,29 @@
 
 const demandsRepository = require('./demands.repository');
 
+function validarId(id) {
+    const numero = Number(id);
+
+    if (
+        !/^[0-9]+$/.test(String(id)) ||
+        !Number.isInteger(numero) ||
+        numero < 1 ||
+        numero > 2147483647
+    ) {
+        const error = new Error('Identificador inválido.');
+        error.status = 400;
+        throw error;
+    }
+
+    return numero;
+}
+
 async function listarTodas() {
     return demandsRepository.listarTodas();
 }
 
 async function listarPorUsuario(userId, usuarioAutenticado) {
-    const requestedId = Number(userId);
+    const requestedId = validarId(userId);
 
     if (
         usuarioAutenticado.role !== 'manutencao' &&
@@ -28,7 +45,9 @@ async function listarPorUsuario(userId, usuarioAutenticado) {
 }
 
 async function buscarPorId(id, usuarioAutenticado) {
-    const demand = await demandsRepository.buscarPorId(id);
+    const idValidado = validarId(id);
+
+    const demand = await demandsRepository.buscarPorId(idValidado);
 
     if (!demand) {
         const error = new Error('Demanda não encontrada.');
@@ -53,8 +72,28 @@ async function buscarPorId(id, usuarioAutenticado) {
 async function criar(dados, usuarioAutenticado) {
     const { location, description } = dados;
 
-    if (!location || !description) {
-        const error = new Error('Informe local e descrição.');
+    if (
+        typeof location !== 'string' ||
+        !location.trim()
+    ) {
+        const error = new Error('Informe um local válido.');
+        error.status = 400;
+        throw error;
+    }
+
+    if ([...location].length > 150) {
+        const error = new Error(
+            'O local deve ter no máximo 150 caracteres.'
+        );
+        error.status = 400;
+        throw error;
+    }
+
+    if (
+        typeof description !== 'string' ||
+        !description.trim()
+    ) {
+        const error = new Error('Informe uma descrição válida.');
         error.status = 400;
         throw error;
     }
@@ -67,13 +106,24 @@ async function criar(dados, usuarioAutenticado) {
 }
 
 async function atualizarStatus(id, status) {
-    if (!status) {
-        const error = new Error('Informe o status.');
+    const idValidado = validarId(id);
+
+    const statusPermitidos = [
+        'Pendente',
+        'Em andamento',
+        'Concluído'
+    ];
+
+    if (!statusPermitidos.includes(status)) {
+        const error = new Error('Status inválido.');
         error.status = 400;
         throw error;
     }
 
-    const demand = await demandsRepository.atualizarStatus(id, status);
+    const demand = await demandsRepository.atualizarStatus(
+        idValidado,
+        status
+    );
 
     if (!demand) {
         const error = new Error('Demanda não encontrada.');
