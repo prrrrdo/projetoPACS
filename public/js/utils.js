@@ -10,3 +10,15 @@ function escapeHTML(value) {
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
 }
+
+const FUSO_BRASILIA = 'America/Sao_Paulo';
+
+function formatarDataBrasilia(valor, { comHora = false } = {}) {
+    if (!valor) return '—';
+
+    const data = new Date(valor);
+    const opcoes = { timeZone: FUSO_BRASILIA };
+    return comHora
+        ? data.toLocaleString('pt-BR', opcoes)
+        : data.toLocaleDateString('pt-BR', opcoes);
+}

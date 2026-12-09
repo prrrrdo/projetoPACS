@@ -96,7 +96,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           </span>
         </td>
         <td>${escapeHTML(os.instructions || 'Nenhuma instrução adicional.')}</td>
-        <td>${escapeHTML(new Date(os.created_at).toLocaleString('pt-BR'))}</td>
+        <td>${escapeHTML(formatarDataBrasilia(os.created_at, { comHora: true }))}</td>
         <td>${escapeHTML(os.status)}</td>
         <td style="display: flex; gap: 8px;">
           <a href="detalhes-os.html?id=${escapeHTML(encodeURIComponent(os.id))}"
@@ -157,7 +157,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   // --- 4. FUNÇÃO DE IMPRESSÃO ---
   window.imprimirOS = function (os) {
     document.getElementById('pDemandId').textContent = dadosDemandaAtual.id;
-    document.getElementById('pDemandDate').textContent = new Date(dadosDemandaAtual.created_at).toLocaleDateString('pt-BR');
+    document.getElementById('pDemandDate').textContent = formatarDataBrasilia(dadosDemandaAtual.created_at);
     document.getElementById('pLocation').textContent = dadosDemandaAtual.location;
     document.getElementById('pDescription').textContent = dadosDemandaAtual.description;
 

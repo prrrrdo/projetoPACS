@@ -26,12 +26,29 @@ document.addEventListener('DOMContentLoaded', async () => {
         }, 4000);
     }
 
-    // Formata data do banco para o formato esperado pelo input datetime-local (YYYY-MM-DDTHH:mm)
-    function formatarParaDatetimeLocal(dataIso) {
-        if (!dataIso) return '';
-        const d = new Date(dataIso);
-        const pad = (n) => String(n).padStart(2, '0');
-        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    const campoConclusao = document.getElementById('osCompletedAt');
+    const formatoConclusao = new Intl.DateTimeFormat('pt-BR', {
+        timeZone: FUSO_BRASILIA,
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        hourCycle: 'h23'
+    });
+
+    function preencherDataConclusao(dataIso) {
+        campoConclusao.readOnly = Boolean(dataIso);
+
+        if (!dataIso) {
+            campoConclusao.value = '';
+            return;
+        }
+
+        const partes = Object.fromEntries(
+            formatoConclusao.formatToParts(new Date(dataIso)).map(({ type, value }) => [type, value])
+        );
+        campoConclusao.value = `${partes.year}-${partes.month}-${partes.day}T${partes.hour}:${partes.minute}`;
     }
 
     // --- CONTROLE DE CAMPOS CONDICIONAIS NA TELA ---
@@ -97,7 +114,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     <small style="color: var(--text-muted); display: block; margin-top: 6px;">Responsável: <strong>${escapeHTML(h.changed_by)}</strong></small>
                 </div>
                 <div style="text-align: right; font-size: 12px; color: var(--text-muted);">
-                    ${escapeHTML(new Date(h.created_at).toLocaleString('pt-BR'))}
+                    ${escapeHTML(formatarDataBrasilia(h.created_at, { comHora: true }))}
                 </div>
             </div>
         `).join('');
@@ -124,7 +141,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             document.getElementById('osTitle').textContent = `Ordem de Serviço #OS-${os.id} (Demanda #${os.demand_id})`;
             document.getElementById('infoSpecialty').textContent = os.specialty;
-            document.getElementById('infoCreatedAt').textContent = new Date(os.created_at).toLocaleString('pt-BR');
+            document.getElementById('infoCreatedAt').textContent = formatarDataBrasilia(os.created_at, { comHora: true });
             document.getElementById('infoLocation').textContent = os.location;
             document.getElementById('infoSolicitante').textContent = `${os.solicitante} (${os.unidade} / ${os.setor || 'N/A'})`;
             document.getElementById('infoInstructions').textContent = os.instructions || 'Nenhuma instrução específica.';
@@ -142,7 +159,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 document.getElementById('osAttachmentUrl').value = os.attachment_url || '';
             }
 
-            document.getElementById('osCompletedAt').value = formatarParaDatetimeLocal(os.completed_at);
+            preencherDataConclusao(os.completed_at);
             document.getElementById('osExecutionNotes').value = os.execution_notes || '';
             document.getElementById('osMaterials').value = os.materials_used || '';
 
@@ -170,7 +187,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const pending_reason = document.getElementById('osPendingReason') ? document.getElementById('osPendingReason').value : null;
         const attachment_url = document.getElementById('osAttachmentUrl') ? document.getElementById('osAttachmentUrl').value.trim() : null;
 
-        const completed_at = document.getElementById('osCompletedAt').value;
+        const completed_at = campoConclusao.readOnly ? undefined : campoConclusao.value;
         const execution_notes = document.getElementById('osExecutionNotes').value.trim();
         const materials_used = document.getElementById('osMaterials').value.trim();
         const contrato_id = document.getElementById('osContratoSelect') ? document.getElementById('osContratoSelect').value : null;
@@ -193,6 +210,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             const data = await response.json();
             if (!response.ok) throw new Error(data.error);
 
+            if (data.os.completed_at) preencherDataConclusao(data.os.completed_at);
             showToast('Ordem de Serviço atualizada com sucesso!', 'success');
 
             // Atualiza a Timeline imediatamente após salvar sem precisar recarregar a tela inteira

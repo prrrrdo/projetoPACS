@@ -1,11 +1,36 @@
-
 const osService = require('./os.service');
+
+// ==================================================
+// TRATAMENTO DE ERROS
+// ==================================================
+
+function responderErro(res, err, contexto, mensagemPadrao) {
+    if (
+        Number.isInteger(err.status) &&
+        err.status >= 400 &&
+        err.status < 500
+    ) {
+        return res.status(err.status).json({
+            error: err.message
+        });
+    }
+
+    console.error(contexto, err.message);
+
+    return res.status(500).json({
+        error: mensagemPadrao
+    });
+}
+
+// ==================================================
+// CRIAR ORDEM DE SERVIÇO
+// ==================================================
 
 async function criar(req, res) {
     try {
         const os = await osService.criar(
             req.params.demandId,
-            req.body || {}
+            req.body === undefined ? {} : req.body
         );
 
         return res.status(201).json({
@@ -14,15 +39,18 @@ async function criar(req, res) {
         });
 
     } catch (err) {
-        console.error('Erro ao criar OS:', err.message);
-
-        return res.status(err.status || 500).json({
-            error: err.status
-                ? err.message
-                : 'Erro ao criar Ordem de Serviço.'
-        });
+        return responderErro(
+            res,
+            err,
+            'Erro ao criar OS:',
+            'Erro ao criar Ordem de Serviço.'
+        );
     }
 }
+
+// ==================================================
+// LISTAR ORDENS DE SERVIÇO POR DEMANDA
+// ==================================================
 
 async function listarPorDemanda(req, res) {
     try {
@@ -33,13 +61,18 @@ async function listarPorDemanda(req, res) {
         return res.json(ordens);
 
     } catch (err) {
-        console.error('Erro ao listar OS:', err.message);
-
-        return res.status(500).json({
-            error: 'Erro ao listar ordens de serviço.'
-        });
+        return responderErro(
+            res,
+            err,
+            'Erro ao listar OS:',
+            'Erro ao listar ordens de serviço.'
+        );
     }
 }
+
+// ==================================================
+// LISTAR HISTÓRICO
+// ==================================================
 
 async function listarHistorico(req, res) {
     try {
@@ -50,13 +83,18 @@ async function listarHistorico(req, res) {
         return res.json(historico);
 
     } catch (err) {
-        console.error('Erro ao buscar histórico:', err.message);
-
-        return res.status(500).json({
-            error: 'Erro ao carregar o histórico.'
-        });
+        return responderErro(
+            res,
+            err,
+            'Erro ao buscar histórico:',
+            'Erro ao carregar o histórico.'
+        );
     }
 }
+
+// ==================================================
+// BUSCAR ORDEM DE SERVIÇO
+// ==================================================
 
 async function buscarPorId(req, res) {
     try {
@@ -67,21 +105,24 @@ async function buscarPorId(req, res) {
         return res.json(os);
 
     } catch (err) {
-        console.error('Erro ao buscar OS:', err.message);
-
-        return res.status(err.status || 500).json({
-            error: err.status
-                ? err.message
-                : 'Erro ao buscar OS.'
-        });
+        return responderErro(
+            res,
+            err,
+            'Erro ao buscar OS:',
+            'Erro ao buscar OS.'
+        );
     }
 }
+
+// ==================================================
+// ATUALIZAR ORDEM DE SERVIÇO
+// ==================================================
 
 async function atualizar(req, res) {
     try {
         const os = await osService.atualizar(
             req.params.id,
-            req.body || {},
+            req.body === undefined ? {} : req.body,
             req.user
         );
 
@@ -91,15 +132,18 @@ async function atualizar(req, res) {
         });
 
     } catch (err) {
-        console.error('Erro ao atualizar OS:', err.message);
-
-        return res.status(err.status || 500).json({
-            error: err.status
-                ? err.message
-                : 'Erro interno ao atualizar Ordem de Serviço.'
-        });
+        return responderErro(
+            res,
+            err,
+            'Erro ao atualizar OS:',
+            'Erro interno ao atualizar Ordem de Serviço.'
+        );
     }
 }
+
+// ==================================================
+// EXPORTAÇÕES
+// ==================================================
 
 module.exports = {
     criar,

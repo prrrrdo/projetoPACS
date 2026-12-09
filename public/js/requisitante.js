@@ -50,7 +50,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         <td><strong>#${escapeHTML(d.id)}</strong></td>
         <td>${escapeHTML(d.location)}</td>
         <td>${escapeHTML(d.description)}</td>
-        <td>${escapeHTML(new Date(d.created_at).toLocaleDateString('pt-BR'))}</td>
+        <td>${escapeHTML(formatarDataBrasilia(d.created_at))}</td>
         <td>
           <span style="color: var(--primary); font-weight: 600;">${escapeHTML(d.status)}</span>
         </td>
