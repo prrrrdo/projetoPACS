@@ -28,21 +28,53 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // --- CARREGAR CONTRATOS NO SELECT DA NOVA OS ---
   async function carregarContratosSelect() {
+    const select = document.getElementById('osContrato');
+    const botao = osForm.querySelector('button[type="submit"]');
+
+    select.disabled = true;
+    botao.disabled = true;
+    select.replaceChildren(new Option('Carregando contratos...', ''));
+
     try {
       const response = await fetch('/api/contratos');
-      const contratos = await response.json();
-      const select = document.getElementById('osContrato');
 
-      if (!select) return;
+      if (!response.ok) {
+        throw new Error(`Falha HTTP ${response.status}`);
+      }
+
+      const contratos = await response.json();
+
+      if (!Array.isArray(contratos) || !contratos.every(c =>
+        c &&
+        Number.isInteger(c.id) &&
+        c.id > 0 &&
+        typeof c.empresa_nome === 'string' &&
+        typeof c.numero_contrato === 'string'
+      )) {
+        throw new Error('Resposta de contratos inválida.');
+      }
+
+      select.replaceChildren(
+        new Option('Selecione o contrato (Opcional / Equipe Interna)', '')
+      );
 
       contratos.forEach(c => {
-        const option = document.createElement('option');
-        option.value = c.id;
-        option.textContent = `${c.empresa_nome} - Contrato: ${c.numero_contrato}`;
-        select.appendChild(option);
+        select.add(new Option(
+          `${c.empresa_nome} - Contrato: ${c.numero_contrato}`,
+          c.id
+        ));
       });
+
+      select.disabled = false;
+      botao.disabled = false;
+
     } catch (error) {
+      select.replaceChildren(
+        new Option('Erro ao carregar contratos. Recarregue a página.', '')
+      );
+
       console.error('Erro ao carregar contratos:', error);
+      showToast('Não foi possível carregar os contratos. Recarregue a página.', 'error');
     }
   }
 
@@ -131,6 +163,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   // --- 3. CRIAR NOVA OS ---
   osForm.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (document.getElementById('osContrato').disabled) {
+      showToast('Aguarde o carregamento dos contratos ou recarregue a página.', 'error');
+      return;
+    }
     const specialty = document.getElementById('osSpecialty').value;
     const instructions = document.getElementById('osInstructions').value.trim();
     const contrato_id = document.getElementById('osContrato').value;

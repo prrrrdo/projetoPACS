@@ -67,24 +67,62 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // --- CARREGAR CONTRATOS NO SELECT ---
     async function carregarContratosNoSelect(contratoAtualId) {
+        const select = document.getElementById('osContratoSelect');
+        const botao = osUpdateForm.querySelector('button[type="submit"]');
+
+        select.disabled = true;
+        botao.disabled = true;
+        select.replaceChildren(new Option('Carregando contratos...', ''));
+
         try {
             const response = await fetch('/api/contratos');
-            const contratos = await response.json();
-            const select = document.getElementById('osContratoSelect');
 
-            if (!select) return;
+            if (!response.ok) {
+                throw new Error(`Falha HTTP ${response.status}`);
+            }
+
+            const contratos = await response.json();
+
+            if (!Array.isArray(contratos) || !contratos.every(c =>
+                c &&
+                Number.isInteger(c.id) &&
+                c.id > 0 &&
+                typeof c.empresa_nome === 'string' &&
+                typeof c.numero_contrato === 'string'
+            )) {
+                throw new Error('Resposta de contratos inválida.');
+            }
+
+            if (contratoAtualId != null &&
+                !contratos.some(c => c.id === contratoAtualId)) {
+                throw new Error('O contrato vinculado à OS não está disponível.');
+            }
+
+            select.replaceChildren(
+                new Option('Nenhum / Equipe Interna', '')
+            );
 
             contratos.forEach(c => {
-                const option = document.createElement('option');
-                option.value = c.id;
-                option.textContent = `${c.empresa_nome} - Contrato: ${c.numero_contrato}`;
-                if (c.id === contratoAtualId) {
-                    option.selected = true;
-                }
-                select.appendChild(option);
+                select.add(new Option(
+                    `${c.empresa_nome} - Contrato: ${c.numero_contrato}`,
+                    c.id
+                ));
             });
+
+            select.value = contratoAtualId == null
+                ? ''
+                : String(contratoAtualId);
+
+            select.disabled = false;
+            botao.disabled = false;
+
         } catch (error) {
+            select.replaceChildren(
+                new Option('Erro ao carregar contratos. Recarregue a página.', '')
+            );
+
             console.error('Erro ao carregar contratos:', error);
+            showToast('Não foi possível carregar os contratos. Recarregue a página.', 'error');
         }
     }
 
@@ -181,6 +219,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     // --- SALVAR ATUALIZAÇÕES DA OS (COM SUPORTE A AUDITORIA E REGRAS) ---
     osUpdateForm.addEventListener('submit', async (e) => {
         e.preventDefault();
+        if (document.getElementById('osContratoSelect').disabled) {
+            showToast('Aguarde o carregamento dos contratos ou recarregue a página.', 'error');
+            return;
+        }
 
         const status = document.getElementById('osStatus').value;
         const priority = document.getElementById('osPriority') ? document.getElementById('osPriority').value : 'MEDIA';
