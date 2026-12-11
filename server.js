@@ -27,6 +27,12 @@ if (!process.env.SESSION_SECRET) {
 }
 if (isProduction) app.set('trust proxy', 1);
 
+// Impede o armazenamento em cache das respostas da API.
+app.use('/api', (req, res, next) => {
+  res.setHeader('Cache-Control', 'no-store');
+  next();
+});
+
 app.use(express.json({ limit: '1mb' }));
 
 app.use(session({
