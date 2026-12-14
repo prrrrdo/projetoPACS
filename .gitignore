@@ -27,3 +27,6 @@ Thumbs.db
 
 # Cobertura de testes
 coverage/
+
+# Certificados locais de desenvolvimento
+/nginx/ssl/

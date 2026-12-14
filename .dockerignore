@@ -40,3 +40,7 @@ README.md
 Dockerfile
 docker-compose.yml
 .dockerignore
+
+# Git Worktree e infraestrutura local
+.git
+nginx/
