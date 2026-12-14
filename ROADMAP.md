@@ -1,0 +1,63 @@
+# PACS-Intranet — Roadmap de desenvolvimento
+
+Etapa 4.7 consolidada em 14/12/2026. Sequência proposta para 4.8, ainda sujeita à aprovação. Referências: [Backlog](BACKLOG.md) e [Regras de negócio](REGRAS_DE_NEGOCIO.md).
+
+## 1. Ambiente e limites
+
+- Desenvolvimento: `C:\PACS-Desenvolvimento`, branch `develop`, projeto Docker `pacs_dev`, volume `pacs_dev_pgdata`, HTTPS `https://pacs-dev.localhost:3445`.
+- Último commit de desenvolvimento informado: `1c41287`. Referência institucional preparada: `6c576d3`. Esses dados são registros da etapa anterior, não uma verificação atual do Git.
+- Preservar `main`, tags, pacote institucional e demais ambientes. A atualização institucional da etapa 3.9 e sua homologação continuam independentes.
+- Não utilizar dados ou credenciais institucionais sem autorização. Utilizar dados fictícios nos testes. Não remover volumes ou executar limpeza global do Docker.
+- Manter Node.js/Express, PostgreSQL, Docker e Nginx; modularizar a aplicação existente, sem microsserviços desnecessários.
+
+## 2. Sequência proposta
+
+| Etapa | Entrega e referências | Critérios de conclusão |
+|---|---|---|
+| 4.8.1 | Fundamentos técnicos — BL-001–012, 039, 070 | Segurança e estabilidade testadas; migrações versionadas; login, cadastro e APIs existentes sem regressão. |
+| 4.8.2 | Perfis e administração — BL-013, 014, 022–024, 027, 038, 040, 049–050 | Cadastros administrativos e autorização por perfil; testes de acesso direto e isolamento por empresa; cadastro autônomo preservado. |
+| 4.8.3 | Base visual e navegação — BL-036, 065–069 | Menu autorizado, estrutura da página inicial, temas e CSS compartilhado; integração de conteúdo real nas etapas correspondentes. |
+| 4.8.4 | Demandas, contratos e OS — BL-015–021, 037, 051–056 | Contrato obrigatório, upload real, aceite auditado, sincronização de demanda; supervisor consulta demandas, mas não abre OS; testes de migração e anexos. |
+| 4.8.5 | Almoxarifado — BL-028–031, 043, 057–060 | Cadastro e movimentações; saldo correto, concorrência sem estoque negativo, retirada com OS e técnico; bloqueio após aceite. |
+| 4.8.6 | Relatórios — BL-032–035, 046 | Consumo e custos reconciliados com movimentações; implementar melhorias propostas somente após aprovação. |
+| 4.8.7 | Avisos — BL-025, 048, 061–062 | Criar, editar e arquivar; isolamento entre manutenção e empresas, inclusive por API; integração à página inicial. |
+| 4.8.8 | Ramais — BL-026, 063–064 | Cadastro, edição, remoção, pesquisa e autorização testados. |
+| 4.8.9 | Homologação local — BL-071 | Testes integrados, regressão, permissões, concorrência, recuperação e validação funcional com usuários de teste. |
+| 4.8.10 | Preparação institucional — BL-072–073 | Imagem e pacote versionados, migrações, backup de banco e anexos, restauração e rollback ensaiados. Implantação depende de autorização e homologação. |
+
+As etapas 4.8.2 e 4.8.4 compartilham requisitos do Supervisor: primeiro a infraestrutura de autorização, depois as operações de demandas e OS. A interface inicial será integrada progressivamente, sem antecipar módulos não disponíveis.
+
+## 3. Decisões antes de cada módulo
+
+| Etapa | Decisão pendente |
+|---|---|
+| 4.8.2 | Combinações incompatíveis de perfis, migração dos usuários existentes, vínculo organizacional e acesso administrativo a quadros. |
+| 4.8.3 | Persistência do tema e conteúdo inicial de requisitante/almoxarife. |
+| 4.8.4 | Demandas sem OS, alteração manual, múltiplas OS, reprovação antes do aceite, formatos e limites dos anexos, vigência contratual, proteção do contrato interno e migração de OS antigas. |
+| 4.8.5 | Materiais sem GMAT, permissões de perdas/ajustes e devolução após aceite. |
+| 4.8.6 | Estoque mínimo, exportação e valor histórico das movimentações. |
+| 4.8.7 | Quadros de requisitantes/almoxarifes, avisos individuais, cores, fixação, expiração e auditoria detalhada. |
+| 4.8.8 | Consulta por todos os perfis e obrigatoriedade do nome. |
+
+## 4. Método de trabalho
+
+1. Confirmar requisitos pendentes e inspecionar arquivos atuais antes de alterar.
+2. Consolidar alterações por módulo, evitando edições repetidas dos mesmos arquivos.
+3. Verificar sintaxe, diff e migrações antes de reiniciar o ambiente de desenvolvimento.
+4. Executar testes positivos, negativos e de regressão; corrigir somente problemas identificados ou mudanças aprovadas.
+5. Registrar resultados e limitações; realizar commit do módulo validado na branch `develop`.
+6. Não integrar à `main` antes da atualização e homologação institucional pendentes e da aprovação da nova versão.
+
+## 5. Critérios gerais de homologação
+
+- Login, logout e cadastro existentes funcionam; usuários sem permissão recebem rejeição também por API.
+- Supervisor não abre OS, não altera demandas, não acessa OS/contratos de outras empresas nem avisos internos.
+- Requisitante vê status atualizado de suas demandas; aceite fiscal restrito à manutenção.
+- Upload e download autorizados; arquivos persistem após reinício; backup e restauração incluem anexos.
+- Estoque não fica negativo em retiradas concorrentes; histórico preservado; OS aprovada rejeita novas retiradas.
+- Ramais, avisos, temas e navegação funcionam conforme permissões.
+- Migrações preservam dados existentes; backup e rollback são testados em ambiente isolado antes da implantação.
+
+## 6. Marco atual
+
+Etapas 4.1–4.6 concluídas conforme registros anteriores. Etapa 4.7: documentação consolidada, aguardando revisão e aprovação final da sequência. Etapa 4.8: não iniciada. Nenhuma alteração de código ou banco é necessária para registrar este planejamento.

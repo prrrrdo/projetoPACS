@@ -1,48 +1,143 @@
-# PACS-Intranet — Backlog de melhorias
+# PACS-Intranet — Backlog
 
-## Objetivo
+Revisão da etapa 4.7 — 14/12/2026. Planejamento para a branch `develop`.
 
-Registrar as melhorias previstas para versões futuras da aplicação, priorizando a implantação e homologação da versão atual.
+Este documento não representa funcionalidades já implementadas. Consultar [Regras de negócio](REGRAS_DE_NEGOCIO.md) e [Roadmap](ROADMAP.md).
 
-## 1. Segurança
+**Situações:** Previsto = escopo atual; Proposto = melhoria ainda não aprovada; Pendente = decisão necessária; Futuro = fora do escopo imediato; Retirado = proposta substituída ou descartada. A ordem de execução ainda depende de aprovação.
 
-- [ ] BL-001 — Implementação do Helmet e cabeçalhos de segurança HTTP.
-- [ ] BL-002 — Adequação dos scripts inline à política CSP.
-- [ ] BL-003 — Limitação de tentativas de login.
-- [ ] BL-004 — Limitação de requisições de cadastro.
-- [ ] BL-005 — Complementação das validações de autenticação.
-- [ ] BL-006 — Redução da enumeração de usuários por tempo de resposta.
-- [ ] BL-007 — Remoção do cabeçalho X-Powered-By.
-- [ ] BL-008 — Execução do backend Docker sem privilégios de root.
+## Segurança e estabilidade
 
-## 2. Estabilidade e confiabilidade
+| ID | Requisito | Situação |
+|---|---|---|
+| BL-001 | Helmet e cabeçalhos de segurança | Previsto |
+| BL-002 | Adequar scripts à CSP | Previsto |
+| BL-003 | Rate limit de login | Previsto |
+| BL-004 | Rate limit de cadastro | Previsto |
+| BL-005 | Complementar validações de autenticação | Previsto |
+| BL-006 | Mitigar enumeração de usuários por tempo de resposta | Previsto |
+| BL-007 | Remover X-Powered-By | Previsto |
+| BL-008 | Executar backend sem root | Previsto |
+| BL-009 | Validar variáveis de ambiente na inicialização | Previsto |
+| BL-010 | Tratar falhas de conexão PostgreSQL | Previsto |
+| BL-011 | Padronizar tratamento global de erros HTTP | Previsto |
+| BL-012 | Graceful shutdown | Previsto |
 
-- [ ] BL-009 — Complementação da validação das variáveis de ambiente.
-- [ ] BL-010 — Tratamento de falhas de comunicação com o PostgreSQL.
-- [ ] BL-011 — Aprimoramento do tratamento global de erros HTTP.
-- [ ] BL-012 — Implementação do encerramento gracioso do servidor.
+## Administração e arquitetura
 
-## 3. Funcionalidades
+| ID | Requisito | Situação |
+|---|---|---|
+| BL-022 | Perfil Administrador | Previsto |
+| BL-023 | Painel de usuários, empresas e contratos | Previsto |
+| BL-024 | Cadastro e vinculação de departamentos, sem restringir abertura de demandas | Previsto |
+| BL-038 | Acumulação de perfis; combinações incompatíveis a definir | Previsto |
+| BL-039 | Arquitetura modular sem antecipar outros departamentos | Previsto |
+| BL-040 | Separar perfis, permissões e vínculo organizacional | Previsto |
+| BL-049 | Criar, editar, desativar usuários e redefinir senhas | Previsto |
+| BL-050 | Autorizar operações no backend e adequar interface | Previsto |
 
-- [ ] BL-013 — Implementação do perfil Supervisor.
-- [ ] BL-014 — Vinculação dos supervisores às empresas contratadas e restrição de acesso aos respectivos contratos e ordens de serviço.
-- [ ] BL-015 — Obrigatoriedade de vinculação de contrato às ordens de serviço.
-- [ ] BL-016 — Cadastro padrão de empresa e contrato para serviços executados pela equipe interna.
-- [ ] BL-017 — Upload de documentos e imagens nas ordens de serviço.
-- [ ] BL-018 — Controle de vigência dos contratos.
-- [ ] BL-019 — Auditoria individual dos campos alterados nas ordens de serviço.
-- [ ] BL-020 — Revisão das regras de transição de status das ordens de serviço.
-- [ ] BL-021 — Registro da data e do responsável pelo aceite fiscal.
+## Demandas
 
-## 4. Diretrizes
+| ID | Requisito | Situação |
+|---|---|---|
+| BL-051 | Exibir status atualizado ao requisitante | Previsto |
+| BL-052 | Sincronizar demanda automaticamente com OS | Previsto |
+| BL-053 | Considerar todas as OS vinculadas; regra de conclusão coletiva a confirmar | Proposto |
+| BL-054 | Supervisor consulta demandas abertas, sem edição ou abertura de OS | Previsto |
+| BL-055 | Encerramento justificado de demandas sem OS | Pendente |
 
-- Priorizar a estabilidade e a homologação da versão atual.
-- Preservar a compatibilidade com os dados existentes.
-- Realizar testes antes de incorporar novas funcionalidades.
-- Versionar as alterações no Git e sincronizar com o GitHub.
-- Reavaliar as melhorias de segurança adiadas antes de disponibilizar a aplicação pela internet.
-- Manter este documento atualizado conforme as decisões do projeto.
+## Ordens de serviço e contratos
 
-## Histórico
+| ID | Requisito | Situação |
+|---|---|---|
+| BL-013 | Perfil Supervisor | Previsto |
+| BL-014 | Restringir contratos e OS do supervisor à própria empresa | Previsto |
+| BL-015 | Contrato obrigatório em toda OS | Previsto |
+| BL-016 | Empresa e contrato genéricos para equipe interna | Previsto |
+| BL-017 | Upload real de anexos na conclusão; acesso autorizado | Previsto |
+| BL-018 | Controle de vigência contratual; bloqueio por vencimento a confirmar | Previsto |
+| BL-019 | Auditoria de alterações relevantes | Previsto |
+| BL-020 | Controlar transições de status | Previsto |
+| BL-021 | Registrar responsável, data e horário do aceite fiscal | Previsto |
+| BL-037 | Backup e recuperação dos anexos | Previsto |
+| BL-056 | Encerrar alterações operacionais após aceite fiscal | Previsto |
 
-- 11/12/2026 — Criação do backlog e adiamento das melhorias complementares de segurança e estabilidade, priorizando a implantação da versão atual na rede institucional.
+## Almoxarifado
+
+| ID | Requisito | Situação |
+|---|---|---|
+| BL-027 | Perfil Almoxarife | Previsto |
+| BL-028 | Catálogo de materiais com valor de referência manual | Previsto |
+| BL-029 | Entradas, retiradas, devoluções e ajustes com histórico | Previsto |
+| BL-030 | Vincular toda retirada a uma OS | Previsto |
+| BL-031 | Identificação do técnico por texto livre | Previsto |
+| BL-032 | Estoque mínimo e indicação de reposição | Proposto |
+| BL-033 | Relatórios de consumo e custos estimados | Previsto |
+| BL-034 | Dados para planejamento orçamentário anual | Previsto |
+| BL-035 | Exportação para Excel | Proposto |
+| BL-043 | GMAT como referência principal | Previsto |
+| BL-046 | Preservar valor de referência na movimentação | Proposto |
+| BL-057 | Impedir saldo negativo com transações atômicas | Previsto |
+| BL-058 | Quantidades inteiras e fracionárias conforme unidade | Previsto |
+| BL-059 | Permitir retiradas até o aceite fiscal, inclusive OS concluída | Previsto |
+| BL-060 | Agrupar materiais tecnicamente equivalentes com mesmo GMAT e unidade | Previsto |
+
+## Comunicação interna
+
+| ID | Requisito | Situação |
+|---|---|---|
+| BL-025 | Post-its compartilhados com criação, edição e arquivamento | Previsto |
+| BL-048 | Auditoria dos avisos; histórico detalhado a confirmar | Proposto |
+| BL-061 | Isolar quadro da manutenção e quadros de cada empresa | Previsto |
+| BL-062 | Exibir avisos autorizados na parte superior da página inicial | Previsto |
+
+## Ramais
+
+| ID | Requisito | Situação |
+|---|---|---|
+| BL-026 | Cadastro, edição, remoção e consulta de ramais | Previsto |
+| BL-063 | Pesquisa por número, setor e nome | Previsto |
+| BL-064 | Alterações restritas a Administrador e Manutenção | Previsto |
+
+## Interface
+
+| ID | Requisito | Situação |
+|---|---|---|
+| BL-036 | Temas claro e escuro | Previsto |
+| BL-065 | Página inicial com avisos acima e demandas abaixo | Previsto |
+| BL-066 | Menu superior compartilhado | Previsto |
+| BL-067 | Conteúdo e navegação conforme permissões | Previsto |
+| BL-068 | Centralizar estilos e variáveis CSS | Previsto |
+| BL-069 | Persistir preferência de tema | Proposto |
+
+## Testes e implantação
+
+| ID | Requisito | Situação |
+|---|---|---|
+| BL-070 | Migrações versionadas de banco | Previsto |
+| BL-071 | Testes integrados, segurança e regressão | Previsto |
+| BL-072 | Adequar backup e recuperação | Previsto |
+| BL-073 | Preparar pacote institucional e rollback após homologação | Previsto |
+
+## Futuro e propostas retiradas
+
+| ID | Requisito | Situação |
+|---|---|---|
+| BL-041 | Administração de contratos por outros departamentos | Futuro |
+| BL-042 | Substituir Manutenção por Fiscal e Operador | Retirado |
+| BL-044 | Fabricante, modelo e Part Number no almoxarifado | Retirado |
+| BL-045 | Rastreamento por número de série no almoxarifado | Retirado |
+| BL-047 | Múltiplos almoxarifados | Futuro |
+| BL-074 | Centralização de demandas nas chefias | Futuro |
+| BL-075 | Prevenção de demandas duplicadas | Futuro |
+| BL-076 | Controle patrimonial independente | Futuro |
+| BL-077 | Transferências patrimoniais | Futuro |
+| BL-078 | Inventário de bens permanentes | Futuro |
+| BL-079 | Exportação de registros patrimoniais | Futuro |
+| BL-080 | Expansão para farmácia, vigilância e serviços gerais | Futuro |
+
+Também ficam fora do escopo: abertura de OS pelo supervisor, compartilhamento de avisos internos com terceirizadas, contratos vinculados simultaneamente a vários setores, fiscais individuais por contrato, custo médio ponderado e troca obrigatória de senha no primeiro acesso.
+
+## Controle de alterações
+
+Preservar os IDs existentes. Novos requisitos recebem IDs a partir de BL-081. Registrar decisões pendentes antes da implementação do módulo correspondente. Não considerar sugestões aprovadas automaticamente.
