@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const me = await fetch('/api/me');
     if (me.ok) {
       const data = await me.json();
-      window.location.replace(data.user.role === 'manutencao' ? '/manutencao.html' : '/requisitante.html');
+      window.location.replace(['manutencao', 'administrador'].includes(data.user.role) ? '/manutencao.html' : '/requisitante.html');
       return;
     }
   } catch (_) {}
@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         localStorage.removeItem('sigmah_user');
         showToast('Login realizado com sucesso! Redirecionando...', 'success');
         setTimeout(() => {
-          window.location.href = data.user.role === 'manutencao' ? '/manutencao.html' : '/requisitante.html';
+          window.location.href = ['manutencao', 'administrador'].includes(data.user.role) ? '/manutencao.html' : '/requisitante.html';
         }, 500);
       } catch (error) {
         showToast(error.message, 'error');

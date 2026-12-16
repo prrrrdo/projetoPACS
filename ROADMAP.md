@@ -58,6 +58,46 @@ As etapas 4.8.2 e 4.8.4 compartilham requisitos do Supervisor: primeiro a infrae
 - Ramais, avisos, temas e navegação funcionam conforme permissões.
 - Migrações preservam dados existentes; backup e rollback são testados em ambiente isolado antes da implantação.
 
-## 6. Marco atual
+Etapas 4.1–4.7 concluídas conforme registros anteriores.
 
-Etapas 4.1–4.6 concluídas conforme registros anteriores. Etapa 4.7: documentação consolidada, aguardando revisão e aprovação final da sequência. Etapa 4.8: não iniciada. Nenhuma alteração de código ou banco é necessária para registrar este planejamento.
+Etapa 4.8 em desenvolvimento na branch develop.
+
+### Módulo de Contratos
+
+Conclusão funcional em 15/12/2026.
+
+Entregas realizadas:
+
+- Migração versionada 002_contratos.sql.
+- Ampliação da estrutura de dados contratuais.
+- Cadastro integrado dos dados da empresa.
+- Implementação inicial do perfil Administrador.
+- Repository, Service, Controller e rotas REST.
+- Validação de dados e unicidade do número contratual.
+- Controle de vigência e alertas de 90, 60 e 30 dias.
+- Interface de cadastro, consulta e edição.
+- Pesquisa, filtros e indicadores.
+- Navegação entre Demandas e Contratos.
+- Preservação dos vínculos existentes com Ordens de Serviço.
+- Testes funcionais e de autorização do módulo.
+
+As etapas 4.8.2, 4.8.3 e 4.8.4 foram parcialmente atendidas pelo desenvolvimento de Contratos, sem conclusão integral dos respectivos escopos.
+
+### Limitações conhecidas
+
+- Acumulação de múltiplos perfis ainda não implementada.
+- Gerenciamento de usuários por interface administrativa pendente.
+- Supervisor ainda não implementado.
+- Contrato obrigatório em novas OS pendente.
+- Estrutura legada de empresas preservada.
+- Proteção contra edições concorrentes e formulários desatualizados postergada.
+- Notificações automáticas de vencimento postergadas.
+
+### Próxima prioridade
+
+Desenvolvimento do módulo de Almoxarifado, correspondente à etapa 4.8.5.
+
+A ordem de implementação foi ajustada para priorizar a disponibilização de funcionalidades operacionais, sem descartar os requisitos anteriores.
+
+Todas as alterações permanecem restritas ao ambiente de desenvolvimento. A integração à branch main e a implantação institucional dependem de homologação e autorização.
+:::

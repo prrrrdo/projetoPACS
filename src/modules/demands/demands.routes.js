@@ -8,7 +8,7 @@ const { permitirPerfil } = require('../../middlewares/permitirPerfil');
 // Listar todas as demandas
 router.get(
     '/',
-    permitirPerfil('manutencao'),
+    permitirPerfil('manutencao', 'administrador'),
     demandsController.listarTodas
 );
 
@@ -34,7 +34,7 @@ router.post(
 // Atualizar o status de uma demanda
 router.patch(
     '/:id/status',
-    permitirPerfil('manutencao'),
+    permitirPerfil('manutencao', 'administrador'),
     demandsController.atualizarStatus
 );
 

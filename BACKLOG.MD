@@ -4,7 +4,8 @@ Revisão da etapa 4.7 — 14/12/2026. Planejamento para a branch `develop`.
 
 Este documento não representa funcionalidades já implementadas. Consultar [Regras de negócio](REGRAS_DE_NEGOCIO.md) e [Roadmap](ROADMAP.md).
 
-**Situações:** Previsto = escopo atual; Proposto = melhoria ainda não aprovada; Pendente = decisão necessária; Futuro = fora do escopo imediato; Retirado = proposta substituída ou descartada. A ordem de execução ainda depende de aprovação.
+**Situações:** Previsto = escopo atual; Proposto = melhoria ainda não aprovada; Pendente = decisão necessária; Futuro = fora do escopo imediato; Retirado = proposta substituída ou descartada. A ordem de execução ainda depende de aprovação; Concluído: requisito implementado e validado.
+- Parcial: requisito parcialmente implementado.
 
 ## Segurança e estabilidade
 
@@ -27,14 +28,14 @@ Este documento não representa funcionalidades já implementadas. Consultar [Reg
 
 | ID | Requisito | Situação |
 |---|---|---|
-| BL-022 | Perfil Administrador | Previsto |
-| BL-023 | Painel de usuários, empresas e contratos | Previsto |
+| BL-022 | Perfil Administrador | Concluido |
+| BL-023 | Painel de usuários, empresas e contratos | Parcial |
 | BL-024 | Cadastro e vinculação de departamentos, sem restringir abertura de demandas | Previsto |
 | BL-038 | Acumulação de perfis; combinações incompatíveis a definir | Previsto |
 | BL-039 | Arquitetura modular sem antecipar outros departamentos | Previsto |
 | BL-040 | Separar perfis, permissões e vínculo organizacional | Previsto |
 | BL-049 | Criar, editar, desativar usuários e redefinir senhas | Previsto |
-| BL-050 | Autorizar operações no backend e adequar interface | Previsto |
+| BL-050 | Autorizar operações no backend e adequar interface | Parcial |
 
 ## Demandas
 
@@ -55,7 +56,7 @@ Este documento não representa funcionalidades já implementadas. Consultar [Reg
 | BL-015 | Contrato obrigatório em toda OS | Previsto |
 | BL-016 | Empresa e contrato genéricos para equipe interna | Previsto |
 | BL-017 | Upload real de anexos na conclusão; acesso autorizado | Previsto |
-| BL-018 | Controle de vigência contratual; bloqueio por vencimento a confirmar | Previsto |
+| BL-018 | Controle de vigência contratual; bloqueio por vencimento a confirmar | Parcial |
 | BL-019 | Auditoria de alterações relevantes | Previsto |
 | BL-020 | Controlar transições de status | Previsto |
 | BL-021 | Registrar responsável, data e horário do aceite fiscal | Previsto |
@@ -105,8 +106,8 @@ Este documento não representa funcionalidades já implementadas. Consultar [Reg
 |---|---|---|
 | BL-036 | Temas claro e escuro | Previsto |
 | BL-065 | Página inicial com avisos acima e demandas abaixo | Previsto |
-| BL-066 | Menu superior compartilhado | Previsto |
-| BL-067 | Conteúdo e navegação conforme permissões | Previsto |
+| BL-066 | Menu superior compartilhado | Parcial |
+| BL-067 | Conteúdo e navegação conforme permissões | Parcial |
 | BL-068 | Centralizar estilos e variáveis CSS | Previsto |
 | BL-069 | Persistir preferência de tema | Proposto |
 
@@ -114,8 +115,8 @@ Este documento não representa funcionalidades já implementadas. Consultar [Reg
 
 | ID | Requisito | Situação |
 |---|---|---|
-| BL-070 | Migrações versionadas de banco | Previsto |
-| BL-071 | Testes integrados, segurança e regressão | Previsto |
+| BL-070 | Migrações versionadas de banco | Parcial |
+| BL-071 | Testes integrados, segurança e regressão | Parcial |
 | BL-072 | Adequar backup e recuperação | Previsto |
 | BL-073 | Preparar pacote institucional e rollback após homologação | Previsto |
 
@@ -136,7 +137,25 @@ Este documento não representa funcionalidades já implementadas. Consultar [Reg
 | BL-079 | Exportação de registros patrimoniais | Futuro |
 | BL-080 | Expansão para farmácia, vigilância e serviços gerais | Futuro |
 
-Também ficam fora do escopo: abertura de OS pelo supervisor, compartilhamento de avisos internos com terceirizadas, contratos vinculados simultaneamente a vários setores, fiscais individuais por contrato, custo médio ponderado e troca obrigatória de senha no primeiro acesso.
+Também ficam fora do escopo: abertura de OS pelo supervisor, compartilhamento de avisos internos com terceirizadas, contratos vinculados simultaneamente a vários setores, custo médio ponderado e troca obrigatória de senha no primeiro acesso.
+
+## Módulo de Contratos — complementações
+
+| ID | Requisito | Situação |
+|---|---|---|
+| BL-082 | Consulta, pesquisa e filtros de contratos | Concluído |
+| BL-083 | Alertas visuais de vencimento em 90, 60 e 30 dias | Concluído |
+| BL-084 | Separar situação administrativa da vigência calculada | Concluído |
+| BL-085 | Permitir edição do número do contrato preservando vínculos históricos | Concluído |
+| BL-086 | Validação de CNPJ opcional, numérico ou alfanumérico, preservando dados legados | Concluído |
+| BL-087 | Proteção contra atualizações concorrentes de contratos | Futuro |
+| BL-088 | Detecção de formulários contratuais desatualizados | Futuro |
+| BL-089 | Notificações automáticas de vencimento por e-mail | Futuro |
+| BL-090 | Remover dependências legadas da tabela empresas após análise de impacto | Futuro |
+| BL-091 | Padronizar largura dos painéis em 1440 px | Parcial |
+| BL-092 | Cadastro integrado de contratos e dados da empresa contratada | Concluído |
+
+As melhorias BL-087, BL-088 e BL-089 foram postergadas para priorizar a entrega de novos módulos.
 
 ## Controle de alterações
 

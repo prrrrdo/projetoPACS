@@ -71,6 +71,7 @@ async function listarHistorico(id) {
 // BUSCAR ORDEM DE SERVIÇO
 // ==================================================
 
+
 async function buscarPorId(id) {
     const result = await pool.query(`
         SELECT
@@ -83,8 +84,8 @@ async function buscarPorId(id) {
             u.setor,
             c.numero_contrato,
             c.objeto AS contrato_objeto,
-            e.nome AS empresa_nome,
-            e.cnpj AS empresa_cnpj
+            c.empresa_nome,
+            c.cnpj AS empresa_cnpj
 
         FROM ordens_servico os
 
@@ -97,14 +98,12 @@ async function buscarPorId(id) {
         LEFT JOIN contratos c
             ON os.contrato_id = c.id
 
-        LEFT JOIN empresas e
-            ON c.empresa_id = e.id
-
         WHERE os.id = $1
     `, [id]);
 
     return result.rows[0] || null;
 }
+
 
 // ==================================================
 // BUSCAR DADOS ATUAIS PARA ATUALIZAÇÃO

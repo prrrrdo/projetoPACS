@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const response = await fetch('/api/me');
     if (!response.ok) throw new Error('Sessão não autenticada.');
     ({ user } = await response.json());
-    if (user.role !== 'manutencao') {
+    if (!['manutencao', 'administrador'].includes(user.role)) {
       window.location.replace(user.role === 'requisitante' ? '/requisitante.html' : '/login.html');
       return;
     }
@@ -24,7 +24,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     return;
   }
 
-  document.getElementById('headerUserName').textContent = `Técnico: ${user.nome}`;
+  document.getElementById('headerUserName').textContent =
+    `${user.role === 'administrador' ? 'Administrador' : 'Técnico'}: ${user.nome}`;
 
 
   async function carregarTodasDemandas() {

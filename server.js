@@ -70,9 +70,19 @@ app.get('/login.html', (req, res) => {
 app.get(
   '/manutencao.html',
   autenticarPagina,
-  permitirPagina('manutencao'),
+  permitirPagina('manutencao', 'administrador'),
   (req, res) => {
       res.sendFile(path.join(__dirname, 'src', 'views', 'manutencao.html'));
+  }
+);
+
+// Painel de contratos
+app.get(
+  '/contratos.html',
+  autenticarPagina,
+  permitirPagina('manutencao', 'administrador'),
+  (req, res) => {
+    res.sendFile(path.join(__dirname, 'src', 'views', 'contratos.html'));
   }
 );
 
@@ -90,7 +100,7 @@ app.get(
 app.get(
   '/detalhes-demanda.html',
   autenticarPagina,
-  permitirPagina('manutencao'),
+  permitirPagina('manutencao', 'administrador'),
   (req, res) => {
       res.sendFile(path.join(__dirname, 'src', 'views', 'detalhes-demanda.html'));
   }
@@ -100,7 +110,7 @@ app.get(
 app.get(
   '/detalhes-os.html',
   autenticarPagina,
-  permitirPagina('manutencao'),
+  permitirPagina('manutencao', 'administrador'),
   (req, res) => {
       res.sendFile(path.join(__dirname, 'src', 'views', 'detalhes-os.html'));
   }

@@ -34,7 +34,7 @@ Etapa 4.7 — 14/12/2026. Escopo: manutenção predial. Referências: [Backlog](
 
 ## 2. Perfis e permissões
 
-Matriz de planejamento por perfil isolado. A = autorizado; R = restrito ao escopo; N = não autorizado; P = proposta a confirmar. A acumulação de perfis não deve contornar isolamento organizacional. Administrador não recebe automaticamente atribuições operacionais.
+Matriz de planejamento por perfil isolado. A = autorizado; R = restrito ao escopo; N = não autorizado; P = proposta a confirmar. A acumulação de perfis não deve contornar isolamento organizacional. Na implementação atual, o Administrador acumula as permissões operacionais da Manutenção e as permissões administrativas de Contratos. A separação definitiva entre perfis e permissões será realizada em etapa futura.
 
 | Operação | Admin | Manutenção | Supervisor | Almoxarife | Requisitante |
 |---|---|---|---|---|---|
@@ -59,9 +59,91 @@ Restrições: requisitante acompanha suas próprias demandas; supervisor consult
 
 ## 3. Empresas e contratos
 
-Uma empresa pode ter vários contratos, diferenciados por número e objeto. Não vincular um contrato simultaneamente a múltiplos departamentos. Preservar cadastro existente: empresa, número, objeto, início, fim e observações. A administração por outros departamentos fica para expansão futura.
+O contrato é a referência principal para identificação da prestação de serviços. Uma mesma empresa pode possuir vários contratos, diferenciados por número e objeto.
 
-Toda OS exige contrato. Para equipe interna, utilizar empresa genérica e contrato padrão (exemplo: número `0000000`, objeto `Equipe interna`). Proteção contra exclusão, tratamento de vigência e migração das OS antigas sem contrato devem ser definidos antes da implementação; não atribuir contratos históricos arbitrariamente.
+O cadastro dos dados da empresa é realizado diretamente no formulário do contrato, dispensando cadastro independente de empresas nesta versão.
+
+### 3.1. Dados contratuais
+
+Campos obrigatórios:
+
+- Número do contrato.
+- Objeto do contrato.
+- Razão social.
+
+Campos complementares:
+
+- Número SEI.
+- Nome fantasia.
+- CNPJ.
+- Nome do representante.
+- Telefone.
+- E-mail.
+- Data de início.
+- Data de término.
+- Valor global do contrato.
+- Gestor do contrato.
+- Fiscal titular.
+- Fiscal substituto.
+- Supervisor da contratada.
+- Observações.
+- Situação contratual.
+
+O número do contrato deve ser único e pode ser alterado pelo Administrador. Os relacionamentos com as Ordens de Serviço utilizam o identificador interno do contrato, preservando os vínculos após alterações de número.
+
+O CNPJ é opcional, aceitando os formatos numérico e alfanumérico mediante validação. Dados legados inválidos podem ser preservados enquanto não forem modificados.
+
+A identificação dos gestores, fiscais e supervisores é textual nesta versão, sem concessão automática de permissões.
+
+### 3.2. Situação contratual e vigência
+
+A situação administrativa é independente da vigência calculada.
+
+Situações administrativas disponíveis:
+
+- Ativo.
+- Suspenso.
+- Encerrado.
+- Rescindido.
+- Não informada.
+
+A vigência é calculada automaticamente considerando as datas contratuais e o fuso horário de Brasília.
+
+| Condição | Vigência |
+|---|---|
+| Data de início futura | A iniciar |
+| Datas insuficientes para determinar a vigência | Não informada |
+| Mais de 90 dias restantes | Vigente |
+| Entre 61 e 90 dias | Atenção |
+| Entre 31 e 60 dias | Vencimento próximo |
+| Entre 0 e 30 dias | Vencimento iminente |
+| Data de término ultrapassada | Vencido |
+
+A data de início futura tem precedência na classificação. Uma data de término ultrapassada permite identificar vencimento mesmo quando a data de início não foi informada.
+
+Os alertas são apresentados visualmente na interface. Não há envio automático de notificações nem bloqueio automático de OS por vencimento nesta versão.
+
+### 3.3. Permissões
+
+Administrador pode cadastrar, consultar e editar contratos.
+
+Manutenção pode listar e consultar contratos, sem autorização para cadastro ou edição.
+
+Requisitante não possui acesso ao módulo.
+
+A exclusão de contratos não está disponível pela interface ou API, preservando os vínculos históricos.
+
+### 3.4. Integração com Ordens de Serviço
+
+As Ordens de Serviço existentes permanecem vinculadas aos respectivos contratos.
+
+A obrigatoriedade de contrato em toda OS permanece como requisito previsto, ainda não integralmente implementado.
+
+Para a equipe interna, permanece prevista a utilização de contrato genérico padrão. Os registros históricos existentes devem ser preservados, sem atribuição arbitrária de contratos.
+
+A tabela empresas e seus relacionamentos legados serão mantidos temporariamente até a conclusão da análise de impacto.
+
+A administração de contratos por outros departamentos permanece fora do escopo imediato.
 
 ## 4. Demandas e OS
 

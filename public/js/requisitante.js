@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (!response.ok) throw new Error('Sessão não autenticada.');
     ({ user } = await response.json());
     if (user.role !== 'requisitante') {
-      window.location.replace(user.role === 'manutencao' ? '/manutencao.html' : '/login.html');
+      window.location.replace(['manutencao', 'administrador'].includes(user.role) ? '/manutencao.html' : '/login.html');
       return;
     }
   } catch (_) {

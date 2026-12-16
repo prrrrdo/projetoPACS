@@ -26,7 +26,7 @@ async function listarPorUsuario(userId, usuarioAutenticado) {
     const requestedId = validarId(userId);
 
     if (
-        usuarioAutenticado.role !== 'manutencao' &&
+        !['manutencao', 'administrador'].includes(usuarioAutenticado.role) &&
         requestedId !== Number(usuarioAutenticado.id)
     ) {
         const error = new Error(
@@ -37,7 +37,7 @@ async function listarPorUsuario(userId, usuarioAutenticado) {
     }
 
     const idConsulta =
-        usuarioAutenticado.role === 'manutencao'
+        ['manutencao', 'administrador'].includes(usuarioAutenticado.role)
             ? requestedId
             : usuarioAutenticado.id;
 
@@ -56,7 +56,7 @@ async function buscarPorId(id, usuarioAutenticado) {
     }
 
     if (
-        usuarioAutenticado.role !== 'manutencao' &&
+        !['manutencao', 'administrador'].includes(usuarioAutenticado.role) &&
         Number(demand.user_id) !== Number(usuarioAutenticado.id)
     ) {
         const error = new Error(
