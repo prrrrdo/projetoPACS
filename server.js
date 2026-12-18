@@ -9,6 +9,7 @@ const authController = require('./src/modules/auth/auth.controller');
 const demandsRoutes = require('./src/modules/demands/demands.routes');
 const osRoutes = require('./src/modules/os/os.routes');
 const contratosRoutes = require('./src/modules/contratos/contratos.routes');
+const almoxarifadoRoutes = require('./src/modules/almoxarifado/almoxarifado.routes');
 
 const { validarOrigem } = require('./src/middlewares/validarOrigem');
 const { autenticar } = require('./src/middlewares/autenticar');
@@ -86,6 +87,16 @@ app.get(
   }
 );
 
+// Painel do almoxarifado
+app.get(
+  '/almoxarifado.html',
+  autenticarPagina,
+  permitirPagina('administrador', 'manutencao', 'almoxarife'),
+  (req, res) => {
+    res.sendFile(path.join(__dirname, 'src', 'views', 'almoxarifado.html'));
+  }
+);
+
 // Painel do requisitante
 app.get(
   '/requisitante.html',
@@ -134,6 +145,9 @@ app.use('/api', osRoutes);
 
 // Módulo de contratos
 app.use('/api/contratos', contratosRoutes);
+
+// Módulo de almoxarifados
+app.use('/api/almoxarifado', almoxarifadoRoutes);
 
 // Tratamento global de erros
 app.use(tratarErros);

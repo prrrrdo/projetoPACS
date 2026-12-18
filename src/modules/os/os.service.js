@@ -313,6 +313,31 @@ async function atualizar(id, dados, usuarioAutenticado) {
         const previousStatus = current.status;
         const newStatus = status ?? previousStatus;
 
+        // Impedir a reabertura de OS após o aceite fiscal.
+
+        if (
+            previousStatus === 'Finalizada' &&
+            newStatus !== 'Finalizada'
+        ) {
+            throw criarErro(
+                'Uma ordem de serviço com aceite fiscal não pode ser reaberta.',
+                409
+            );
+        }
+
+        // O aceite fiscal exige a conclusão técnica da OS.
+
+        if (
+            newStatus === 'Finalizada' &&
+            previousStatus !== 'Finalizada' &&
+            previousStatus !== 'Concluída'
+        ) {
+            throw criarErro(
+                'A ordem de serviço deve estar concluída antes do aceite fiscal.',
+                409
+            );
+        }
+
         // Considerar valores anteriormente armazenados
         // quando os campos forem omitidos ou nulos.
 

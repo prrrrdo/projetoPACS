@@ -1,4 +1,3 @@
-
 function permitirPagina(...roles) {
     return (req, res, next) => {
         if (!req.user || !roles.includes(req.user.role)) {
@@ -9,6 +8,10 @@ function permitirPagina(...roles) {
 
             if (req.user?.role === 'requisitante') {
                 return res.redirect('/requisitante.html');
+            }
+
+            if (req.user?.role === 'almoxarife') {
+                return res.redirect('/almoxarifado.html');
             }
 
             return res.redirect('/login.html');

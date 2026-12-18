@@ -194,3 +194,61 @@ Menu superior permanente, filtrado por permissões. Início: quadro de avisos ac
 ## 8. Futuro
 
 Patrimônio separado do estoque: número patrimonial, GMAT quando aplicável, descrição, marca/modelo, série, Part Number, nota de empenho, departamento, localização, responsável, conservação e histórico de transferências. Controle interno, não substitui sistema oficial. Expansão multissetorial, centralização de demandas, prevenção de duplicidades e múltiplos almoxarifados ficam fora do escopo imediato.
+
+
+## 9. Implementação do Almoxarifado
+
+Consolidação funcional em 17/12/2026, no ambiente de desenvolvimento.
+
+### 9.1. Cadastro de materiais
+
+- Cada material possui código interno, descrição e unidade de estoque.
+- GMAT, categoria, localização e observações complementam o cadastro.
+- A unidade de aquisição pode ser diferente da unidade de estoque.
+- O fator de conversão determina a quantidade incorporada ao estoque.
+- O fracionamento é permitido somente para materiais configurados para essa finalidade.
+- Materiais inativos não podem ser utilizados em novas retiradas.
+- O valor unitário de referência corresponde à unidade de estoque.
+
+Exemplo: um rolo de cabo de 100 metros pode ser adquirido por rolo e controlado em metros. Uma retirada de 25 metros reduz o saldo em 25 metros.
+
+### 9.2. Movimentações
+
+- Entradas, retiradas, devoluções, perdas e ajustes são registrados individualmente.
+- Toda movimentação registra usuário, data, quantidade e saldos anterior e posterior.
+- Atualizações de saldo e histórico são realizadas em transações.
+- Não permitir saldo negativo.
+- Perdas e ajustes exigem justificativa.
+- Toda retirada exige OS vinculada e identificação textual do técnico.
+- Um atendimento pode agrupar retiradas de diversos materiais.
+- Devoluções devem estar vinculadas à retirada original.
+- A quantidade devolvida não pode superar a quantidade líquida retirada.
+
+### 9.3. Valores e custos
+
+- O valor unitário de referência é preservado no registro da movimentação.
+- A devolução utiliza o valor registrado na retirada original.
+- O custo líquido de materiais da OS corresponde ao valor das retiradas menos o valor das devoluções.
+- O valor de referência em estoque corresponde ao saldo multiplicado pelo valor unitário de referência atual.
+- Esses valores não representam necessariamente o custo contábil de aquisição.
+
+### 9.4. Integração com Ordens de Serviço
+
+- A manutenção pode consultar os materiais vinculados à OS.
+- O almoxarife pode realizar retiradas para OS elegíveis.
+- OS concluídas tecnicamente permanecem elegíveis até o aceite fiscal.
+- O aceite fiscal exige conclusão técnica anterior.
+- O status Finalizada representa o aceite fiscal na implementação atual.
+- Após o aceite fiscal, não permitir novas retiradas ou devoluções.
+- OS finalizadas não podem retornar a estados operacionais.
+- O histórico registra o responsável e o momento das transições.
+
+### 9.5. Limitações da implementação atual
+
+- A conclusão da OS exige preenchimento textual do campo de anexo, mas ainda não existe upload efetivo.
+- A sincronização automática entre demandas e OS permanece pendente.
+- O histórico geral de movimentações ainda não possui interface própria.
+- O indicador financeiro consolidado do estoque ainda não possui interface própria.
+- A homologação completa das permissões e os testes específicos de concorrência permanecem pendentes.
+
+As regras planejadas nas seções anteriores continuam válidas como requisitos de desenvolvimento, sem representar necessariamente funcionalidades já implementadas.

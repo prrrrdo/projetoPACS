@@ -12,7 +12,7 @@
     border-radius: 8px;
     border: 1px solid var(--border);
   }
-  
+
   .info-description-box {
     background: var(--input-bg);
     padding: 12px;
@@ -20,31 +20,31 @@
     margin-top: 5px;
     border: 1px solid var(--border);
   }
-  
+
   /* Grids de Formulários de OS */
   .form-grid-os {
     display: grid;
     grid-template-columns: 1fr 2fr;
     gap: 15px;
   }
-  
+
   .form-grid-2 {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 15px;
   }
-  
+
   .form-grid-3 {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
     gap: 15px;
   }
-  
+
   /* Layout de Impressão */
   .print-only {
     display: none;
   }
-  
+
   @media print {
     body * {
       visibility: hidden;
@@ -91,3 +91,134 @@
       margin-bottom: 5px;
     }
   }
+
+  /* ==================================================
+   MATERIAIS DO ALMOXARIFADO NOS DETALHES DA OS
+   ================================================== */
+
+#materiaisAlmoxarifadoSection {
+    margin-top: 25px;
+}
+
+#materiaisAlmoxarifadoSection [hidden] {
+    display: none !important;
+}
+
+.os-materiais-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 15px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.os-materiais-table {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: collapse;
+}
+
+.os-materiais-table th,
+.os-materiais-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+}
+
+.os-materiais-table th {
+    background: rgba(255, 255, 255, 0.04);
+    font-size: 13px;
+    text-align: left;
+}
+
+.os-materiais-table th:not(:first-child),
+.os-materiais-table td:not(:first-child) {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.os-materiais-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.os-materiais-table td:first-child {
+    min-width: 220px;
+    overflow-wrap: anywhere;
+}
+
+.os-material-identificacao {
+    display: block;
+    font-weight: 600;
+}
+
+.os-material-codigo {
+    display: block;
+    margin-top: 4px;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.os-material-consumo {
+    font-weight: 600;
+}
+
+.os-material-custo-parcial {
+    display: block;
+    margin-top: 4px;
+    color: #fbbf24;
+    font-size: 12px;
+}
+
+.os-materiais-resumo {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 15px;
+    padding: 18px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.os-materiais-resumo > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: right;
+}
+
+#materiaisOSRotuloCusto {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+#materiaisOSCustoTotal {
+    font-size: 24px;
+    color: #34d399;
+}
+
+.os-materiais-aviso {
+    margin-top: 12px;
+    padding: 12px;
+    border-left: 3px solid #f59e0b;
+    background: rgba(245, 158, 11, 0.08);
+    color: #fbbf24;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.os-materiais-nota {
+    margin-top: 12px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+
+    .os-materiais-resumo {
+        padding: 14px;
+    }
+
+    #materiaisOSCustoTotal {
+        font-size: 20px;
+    }
+}

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +8,7 @@
     <link rel="stylesheet" href="/css/global.css">
     <link rel="stylesheet" href="/css/painel.css">
 </head>
+
 <body>
     <div class="dashboard-container">
         <!-- Topbar -->
@@ -81,21 +83,27 @@
                     </div>
 
                     <!-- Campo Condicional: Motivo da Pendência -->
-                    <div class="form-group" id="pendenciaContainer" style="display: none; border-left: 3px solid #ef4444; padding-left: 10px;">
+                    <div class="form-group" id="pendenciaContainer"
+                        style="display: none; border-left: 3px solid #ef4444; padding-left: 10px;">
                         <label>Motivo da Pendência *</label>
                         <select id="osPendingReason">
                             <option value="" disabled selected>Selecione o motivo...</option>
-                            <option value="Falta de Material / Peça no Almoxarifado">Falta de Material / Peça no Almoxarifado</option>
-                            <option value="Equipamento Ocupado / Em Uso Clínico">Equipamento Ocupado / Em Uso Clínico</option>
-                            <option value="Aguardando Autorização de Terceiros / Contrato">Aguardando Autorização de Terceiros / Contrato</option>
+                            <option value="Falta de Material / Peça no Almoxarifado">Falta de Material / Peça no
+                                Almoxarifado</option>
+                            <option value="Equipamento Ocupado / Em Uso Clínico">Equipamento Ocupado / Em Uso Clínico
+                            </option>
+                            <option value="Aguardando Autorização de Terceiros / Contrato">Aguardando Autorização de
+                                Terceiros / Contrato</option>
                             <option value="Falta de Acesso ao Local">Falta de Acesso ao Local</option>
                         </select>
                     </div>
 
                     <!-- Campo Condicional: Anexo Obrigatório para Conclusão -->
-                    <div class="form-group" id="anexoContainer" style="display: none; border-left: 3px solid #10b981; padding-left: 10px;">
+                    <div class="form-group" id="anexoContainer"
+                        style="display: none; border-left: 3px solid #10b981; padding-left: 10px;">
                         <label>Anexo da OS Física Assinada (Link / Caminho) *</label>
-                        <input type="text" id="osAttachmentUrl" placeholder="Informe o link ou diretório do documento digitalizado...">
+                        <input type="text" id="osAttachmentUrl"
+                            placeholder="Informe o link ou diretório do documento digitalizado...">
                     </div>
 
                     <div class="form-grid-2">
@@ -104,18 +112,90 @@
                             <input type="datetime-local" id="osCompletedAt">
                         </div>
                         <div class="form-group">
-                            <label>Materiais e Peças Utilizados</label>
-                            <input type="text" id="osMaterials" placeholder="Ex: 2x Disjuntor 32A, 5m cabo...">
+                            <label for="osMaterials">
+                                Materiais informados manualmente / Complementares
+                            </label>
+
+                            <input type="text" id="osMaterials"
+                                placeholder="Materiais não registrados pelo almoxarifado...">
                         </div>
                     </div>
 
                     <div class="form-group">
                         <label>Relatório Técnico / O que foi realizado</label>
-                        <textarea id="osExecutionNotes" rows="4" placeholder="Descreva o serviço executado conforme anotações do técnico..."></textarea>
+                        <textarea id="osExecutionNotes" rows="4"
+                            placeholder="Descreva o serviço executado conforme anotações do técnico..."></textarea>
                     </div>
 
-                    <button type="submit" class="btn-primary" style="align-self: flex-start; padding: 12px 25px;" disabled>Salvar Alterações da OS</button>
+                    <button type="submit" class="btn-primary" style="align-self: flex-start; padding: 12px 25px;"
+                        disabled>Salvar Alterações da OS</button>
                 </form>
+            </section>
+            <!-- Materiais vinculados pelo Almoxarifado -->
+            <section class="card-section" id="materiaisAlmoxarifadoSection">
+
+                <div class="section-header">
+
+                    <h3>Materiais utilizados — Almoxarifado</h3>
+
+                    <p>
+                        Materiais vinculados automaticamente à ordem de serviço,
+                        considerando retiradas e devoluções.
+                    </p>
+
+                </div>
+
+                <p id="materiaisOSMensagem" class="text-muted" aria-live="polite">
+                    Carregando materiais...
+                </p>
+
+                <div id="materiaisOSConteudo" hidden>
+
+                    <div class="os-materiais-table-wrapper">
+
+                        <table class="data-table os-materiais-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Material / GMAT</th>
+                                    <th>Retirado</th>
+                                    <th>Devolvido</th>
+                                    <th>Utilizado</th>
+                                    <th>Custo estimado</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="materiaisOSTableBody">
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="os-materiais-resumo">
+
+                        <div>
+                            <span id="materiaisOSRotuloCusto">
+                                Custo estimado dos materiais
+                            </span>
+
+                            <strong id="materiaisOSCustoTotal">
+                                —
+                            </strong>
+                        </div>
+
+                    </div>
+
+                    <p id="materiaisOSAviso" class="os-materiais-aviso" hidden></p>
+
+                    <p class="os-materiais-nota text-muted">
+                        Os custos consideram os valores históricos
+                        registrados nas movimentações, descontando
+                        as devoluções.
+                    </p>
+
+                </div>
+
             </section>
 
             <!-- Seção da Linha do Tempo / Histórico de Auditoria -->
@@ -135,4 +215,5 @@
     <script src="/js/utils.js"></script>
     <script src="/js/detalhes-os.js"></script>
 </body>
+
 </html>

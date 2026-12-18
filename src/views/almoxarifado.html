@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIGMaH - Almoxarifado</title>
+    <link rel="stylesheet" href="/css/global.css">
+    <link rel="stylesheet" href="/css/almoxarifado.css">
+</head>
+
+<body>
+    <div class="dashboard-container almoxarifado-container">
+
+        <header class="topbar">
+            <div class="topbar-brand">
+                <h2>SIGMaH</h2>
+                <span>Gestão de Almoxarifado</span>
+            </div>
+
+            <div class="user-profile-summary">
+                <span id="headerUserName">Carregando...</span>
+                <button id="btnLogout" class="btn-ghost-sm">Sair</button>
+            </div>
+        </header>
+
+        <nav class="module-nav" aria-label="Módulos">
+            <a id="navDemandas" href="/manutencao.html" hidden>
+                Demandas
+            </a>
+
+            <a id="navContratos" href="/contratos.html" hidden>
+                Contratos
+            </a>
+
+            <a href="/almoxarifado.html" class="active" aria-current="page">
+                Almoxarifado
+            </a>
+        </nav>
+
+        <main class="dashboard-main">
+
+            <section class="almoxarifado-heading">
+                <div class="section-header">
+                    <h3>Almoxarifado</h3>
+                    <p>Cadastro, controle de estoque e movimentação de materiais.</p>
+                </div>
+
+                <div class="estoque-acoes">
+
+                    <button id="btnNovoMaterial" class="btn-primary" hidden>
+                        + Novo material
+                    </button>
+
+                    <button id="btnEntrada" class="btn-primary" hidden>
+                        + Entrada de material
+                    </button>
+                    <button id="btnRetirada" class="btn-primary" hidden>
+                        Retirada de materiais
+                    </button>
+                    <button id="btnDevolucao" class="btn-primary" hidden>
+                        Devolução de material
+                    </button>
+
+                </div>
+            </section>
+
+            <section class="indicadores-estoque" aria-label="Indicadores de estoque">
+
+                <article class="estoque-indicador">
+                    <span>Materiais ativos</span>
+                    <strong id="totalMateriais">—</strong>
+                </article>
+
+                <article class="estoque-indicador">
+                    <span>Materiais com saldo</span>
+                    <strong id="totalComSaldo">—</strong>
+                </article>
+
+                <article class="estoque-indicador">
+                    <span>Materiais sem saldo</span>
+                    <strong id="totalSemSaldo">—</strong>
+                </article>
+
+            </section>
+
+            <section class="card-section">
+
+                <div class="section-header">
+                    <h3>Estoque de materiais</h3>
+                    <p>Consulte os materiais cadastrados e seus saldos atuais.</p>
+                </div>
+
+                <div class="filtros-estoque">
+
+                    <div class="form-group">
+                        <label for="pesquisa">Pesquisar material</label>
+                        <input type="search" id="pesquisa" placeholder="Descrição, GMAT, código ou localização">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="filtroCategoria">Categoria</label>
+                        <select id="filtroCategoria">
+                            <option value="">Todas</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="filtroSituacao">Situação</label>
+                        <select id="filtroSituacao">
+                            <option value="">Todas</option>
+                            <option value="ativo" selected>Ativos</option>
+                            <option value="inativo">Inativos</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="filtroSaldo">Disponibilidade</label>
+                        <select id="filtroSaldo">
+                            <option value="">Todas</option>
+                            <option value="com-saldo">Com saldo</option>
+                            <option value="sem-saldo">Sem saldo</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="lista-estoque-resumo">
+                    <span id="quantidadeResultados" class="text-muted"></span>
+
+                    <div class="estoque-acoes">
+                        <button id="btnAtualizar" class="btn-ghost-sm">
+                            Atualizar
+                        </button>
+
+                        <button id="btnLimparFiltros" class="btn-ghost-sm">
+                            Limpar filtros
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="data-table estoque-table">
+                        <thead>
+                            <tr>
+                                <th>Código / GMAT</th>
+                                <th>Material / Categoria</th>
+                                <th>Localização</th>
+                                <th>Saldo</th>
+                                <th>Valor unitário ref.</th>
+                                <th>Valor em estoque (est.)</th>
+                                <th>Situação</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="materiaisTableBody">
+                            <tr>
+                                <td colspan="8" class="text-center text-muted">
+                                    Carregando materiais...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer class="app-footer text-center text-muted">
+            <p>&copy; 2026 SIGMaH • Gestão de Manutenção Hospitalar</p>
+        </footer>
+
+    </div>
+
+    <dialog id="materialDialog" class="material-dialog">
+
+        <div class="dialog-header">
+            <h3 id="dialogTitulo">Novo material</h3>
+
+            <button type="button" id="btnFecharDialog" class="btn-ghost-sm">
+                Fechar
+            </button>
+        </div>
+
+        <form id="materialForm">
+
+            <fieldset class="form-section">
+                <legend>Identificação do material</legend>
+
+                <div class="material-form-grid">
+
+                    <div class="form-group">
+                        <label for="codigo_interno">Código interno</label>
+                        <input id="codigo_interno" readonly class="input-readonly">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gmat">GMAT</label>
+                        <input id="gmat" maxlength="50" placeholder="Opcional">
+                    </div>
+
+                    <div class="form-group campo-completo">
+                        <label for="descricao">Descrição *</label>
+                        <textarea id="descricao" rows="2" maxlength="255" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="categoria">Categoria</label>
+                        <input id="categoria" maxlength="100" placeholder="Ex.: Elétrica">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="localizacao">Localização</label>
+                        <input id="localizacao" maxlength="255" placeholder="Ex.: Estante 2B">
+                    </div>
+
+                </div>
+            </fieldset>
+
+            <fieldset class="form-section">
+                <legend>Unidades e controle de estoque</legend>
+
+                <div class="material-form-grid">
+
+                    <div class="form-group">
+                        <label for="unidade_estoque">
+                            Unidade de estoque *
+                        </label>
+                        <input id="unidade_estoque" maxlength="20" placeholder="Ex.: m, un, kg, L" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="unidade_aquisicao">
+                            Unidade de aquisição *
+                        </label>
+                        <input id="unidade_aquisicao" maxlength="20" placeholder="Ex.: rolo, caixa, un" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fator_conversao">
+                            Fator de conversão *
+                        </label>
+                        <input id="fator_conversao" inputmode="decimal" maxlength="16" value="1" required>
+
+                        <small id="resumoConversao" class="material-secundario"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="saldo_atual">Saldo atual</label>
+                        <input id="saldo_atual" readonly class="input-readonly">
+                    </div>
+
+                    <div class="campo-completo">
+                        <label class="material-checkbox">
+                            <input type="checkbox" id="permite_fracionamento">
+                            Permite quantidades fracionadas
+                        </label>
+                    </div>
+
+                </div>
+            </fieldset>
+
+            <fieldset class="form-section">
+                <legend>Valores de referência</legend>
+
+                <div class="material-form-grid">
+
+                    <div class="form-group">
+                        <label for="modoValor">Informar valor por</label>
+                        <select id="modoValor">
+                            <option value="estoque">
+                                Unidade de estoque
+                            </option>
+                            <option value="aquisicao">
+                                Unidade de aquisição
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="valorInformado">
+                            Valor de referência (R$)
+                        </label>
+                        <input id="valorInformado" inputmode="decimal" maxlength="24" placeholder="Opcional">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="valorEstoque">
+                            Valor por unidade de estoque
+                        </label>
+                        <input id="valorEstoque" readonly class="input-readonly">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="valorAquisicao">
+                            Valor por unidade de aquisição
+                        </label>
+                        <input id="valorAquisicao" readonly class="input-readonly">
+                    </div>
+
+                    <p class="text-muted campo-completo ajuda-valor">
+                        Valores opcionais, utilizados para estimativas
+                        gerenciais de consumo e estoque.
+                    </p>
+
+                </div>
+            </fieldset>
+
+            <fieldset class="form-section">
+                <legend>Informações complementares</legend>
+
+                <div class="material-form-grid">
+
+                    <div class="form-group">
+                        <label for="ativo">Situação</label>
+                        <select id="ativo">
+                            <option value="true">Ativo</option>
+                            <option value="false">Inativo</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group campo-completo">
+                        <label for="observacoes">Observações</label>
+                        <textarea id="observacoes" rows="3"></textarea>
+                    </div>
+
+                </div>
+            </fieldset>
+
+            <p id="formErro" class="form-erro" role="alert" hidden></p>
+
+            <div class="dialog-actions">
+
+                <button type="button" id="btnCancelar" class="btn-ghost-sm">
+                    Cancelar
+                </button>
+
+                <button type="submit" id="btnSalvar" class="btn-primary" hidden>
+                    Salvar material
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- Modal de entrada de materiais -->
+
+    <dialog id="entradaDialog" class="material-dialog">
+
+        <div class="dialog-header">
+            <h3>Entrada de materiais</h3>
+
+            <button type="button" id="btnFecharEntrada" class="btn-ghost-sm">
+                Fechar
+            </button>
+        </div>
+
+        <form id="entradaForm">
+
+            <fieldset class="form-section">
+                <legend>Identificação do material</legend>
+
+                <div class="material-form-grid">
+
+                    <div class="form-group campo-completo">
+                        <label for="entradaMaterial">Material *</label>
+                        <select id="entradaMaterial" required>
+                            <option value="">Selecione um material</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="entradaSaldoAtual">Saldo atual</label>
+                        <input id="entradaSaldoAtual" readonly class="input-readonly">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="entradaValorUnitario">
+                            Valor unitário de referência
+                        </label>
+                        <input id="entradaValorUnitario" readonly class="input-readonly">
+                    </div>
+
+                    <div class="form-group campo-completo">
+                        <label for="entradaLocalizacao">Localização</label>
+                        <input id="entradaLocalizacao" readonly class="input-readonly">
+                    </div>
+
+                </div>
+            </fieldset>
+
+            <fieldset class="form-section">
+                <legend>Quantidade recebida</legend>
+
+                <div class="material-form-grid">
+
+                    <div class="form-group">
+                        <label for="entradaQuantidade">Quantidade *</label>
+                        <input id="entradaQuantidade" inputmode="decimal" maxlength="16" placeholder="Ex.: 3" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="entradaUnidade">Unidade *</label>
+                        <select id="entradaUnidade" required>
+                            <option value="">Selecione o material</option>
+                        </select>
+                    </div>
+
+                    <p id="entradaResumoConversao" class="text-muted campo-completo ajuda-valor">
+                    </p>
+
+                </div>
+            </fieldset>
+
+            <fieldset class="form-section">
+                <legend>Resumo da movimentação</legend>
+
+                <div class="resumo-movimentacao">
+
+                    <div class="resumo-item">
+                        <span>Quantidade incorporada</span>
+                        <strong id="entradaQuantidadeConvertida">—</strong>
+                    </div>
+
+                    <div class="resumo-item">
+                        <span>Saldo previsto após entrada</span>
+                        <strong id="entradaSaldoPrevisto">—</strong>
+                    </div>
+
+                    <div class="resumo-item">
+                        <span>Valor estimado da entrada</span>
+                        <strong id="entradaValorEstimado">—</strong>
+                    </div>
+
+                </div>
+
+                <p class="text-muted ajuda-valor">
+                    Os valores e saldos apresentados são estimativas.
+                    A movimentação definitiva será processada pelo servidor.
+                </p>
+
+            </fieldset>
+
+            <div class="form-group">
+                <label for="entradaJustificativa">Observações</label>
+                <textarea id="entradaJustificativa" rows="3"
+                    placeholder="Origem do material, nota de empenho ou outras informações..."></textarea>
+            </div>
+
+            <p id="entradaErro" class="form-erro" role="alert" hidden></p>
+
+            <div class="dialog-actions">
+
+                <button type="button" id="btnCancelarEntrada" class="btn-ghost-sm">
+                    Cancelar
+                </button>
+
+                <button type="submit" id="btnRegistrarEntrada" class="btn-primary">
+                    Registrar entrada
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <!-- Modal de retirada de materiais -->
+
+    <dialog id="retiradaDialog" class="material-dialog retirada-dialog" aria-labelledby="retiradaTitulo">
+
+        <div class="dialog-header">
+            <h3 id="retiradaTitulo">Retirada de materiais</h3>
+
+            <button type="button" id="btnFecharRetirada" class="btn-ghost-sm">
+                Fechar
+            </button>
+        </div>
+
+        <form id="retiradaForm">
+
+            <fieldset class="form-section">
+                <legend>Identificação do atendimento</legend>
+
+                <div class="retirada-identificacao">
+
+                    <div class="form-group">
+                        <label for="retiradaOS">
+                            Número da OS *
+                        </label>
+
+                        <input id="retiradaOS" inputmode="numeric" maxlength="10" autocomplete="off"
+                            placeholder="Digite o número" role="combobox" aria-autocomplete="list"
+                            aria-controls="retiradaSugestoesOS" aria-expanded="false" required>
+
+                        <div id="retiradaSugestoesOS" class="retirada-sugestoes" role="listbox" hidden>
+                        </div>
+
+                        <small id="retiradaStatusOS" class="material-secundario" aria-live="polite">
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="retiradaTecnico">
+                            Técnico responsável *
+                        </label>
+
+                        <input id="retiradaTecnico" maxlength="150" autocomplete="off" placeholder="Nome do técnico"
+                            required>
+                    </div>
+
+                </div>
+            </fieldset>
+
+            <fieldset class="form-section">
+                <legend>Adicionar material</legend>
+
+                <div class="form-group">
+
+                    <label for="retiradaPesquisaMaterial">
+                        Pesquisar material
+                    </label>
+
+                    <input type="search" id="retiradaPesquisaMaterial" autocomplete="off"
+                        placeholder="Descrição, GMAT ou código interno" role="combobox" aria-autocomplete="list"
+                        aria-controls="retiradaSugestoesMaterial" aria-expanded="false">
+
+                    <div id="retiradaSugestoesMaterial" class="retirada-sugestoes" role="listbox" hidden>
+                    </div>
+
+                </div>
+
+                <div class="retirada-material-info">
+
+                    <div>
+                        <span>Material selecionado</span>
+                        <strong id="retiradaMaterialNome">—</strong>
+                    </div>
+
+                    <div>
+                        <span>Saldo disponível</span>
+                        <strong id="retiradaSaldo">—</strong>
+                    </div>
+
+                    <div>
+                        <span>Localização</span>
+                        <strong id="retiradaLocalizacao">—</strong>
+                    </div>
+
+                </div>
+
+                <div class="retirada-inclusao">
+
+                    <div class="form-group">
+                        <label for="retiradaQuantidade">
+                            Quantidade
+                        </label>
+
+                        <input id="retiradaQuantidade" inputmode="decimal" maxlength="16" placeholder="0" disabled>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="retiradaUnidade">
+                            Unidade
+                        </label>
+
+                        <input id="retiradaUnidade" class="input-readonly" readonly>
+                    </div>
+
+                    <button type="button" id="btnAdicionarRetirada" class="btn-primary" disabled>
+                        + Adicionar
+                    </button>
+
+                </div>
+
+            </fieldset>
+
+            <fieldset class="form-section">
+                <legend>Materiais do atendimento</legend>
+
+                <p id="retiradaTotalItens" class="retirada-total" aria-live="polite">
+                    0 materiais adicionados
+                </p>
+
+                <div class="table-responsive">
+
+                    <table class="data-table retirada-table">
+
+                        <thead>
+                            <tr>
+                                <th>Material</th>
+                                <th>Localização</th>
+                                <th>Quantidade</th>
+                                <th>Unidade</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="retiradaItensBody">
+                            <tr>
+                                <td colspan="5" class="text-center text-muted">
+                                    Nenhum material adicionado.
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </fieldset>
+
+            <div class="form-group">
+
+                <label for="retiradaJustificativa">
+                    Observações (opcional)
+                </label>
+
+                <textarea id="retiradaJustificativa" rows="2" placeholder="Informações adicionais do atendimento">
+            </textarea>
+
+            </div>
+
+            <p id="retiradaErro" class="form-erro" role="alert" hidden>
+            </p>
+
+            <div class="dialog-actions">
+
+                <button type="button" id="btnCancelarRetirada" class="btn-ghost-sm">
+                    Cancelar
+                </button>
+
+                <button type="submit" id="btnConfirmarRetirada" class="btn-primary" disabled>
+                    Confirmar retirada
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <!-- Modal de devolução de material -->
+
+    <dialog id="devolucaoDialog" class="material-dialog devolucao-dialog" aria-labelledby="devolucaoTitulo">
+
+        <div class="dialog-header">
+
+            <h3 id="devolucaoTitulo">Devolução de material</h3>
+
+            <button type="button" id="btnFecharDevolucao" class="btn-ghost-sm">
+                Fechar
+            </button>
+
+        </div>
+
+        <form id="devolucaoForm">
+
+            <fieldset class="form-section">
+
+                <legend>Identificação da ordem de serviço</legend>
+
+                <div class="form-group">
+
+                    <label for="devolucaoOS">
+                        Número da OS *
+                    </label>
+
+                    <input id="devolucaoOS" inputmode="numeric" maxlength="10" autocomplete="off"
+                        placeholder="Digite o número" role="combobox" aria-autocomplete="list"
+                        aria-controls="devolucaoSugestoesOS" aria-expanded="false" required>
+
+                    <div id="devolucaoSugestoesOS" class="retirada-sugestoes" role="listbox" hidden>
+                    </div>
+
+                    <small id="devolucaoStatusOS" class="material-secundario" aria-live="polite">
+                    </small>
+
+                </div>
+
+            </fieldset>
+
+            <fieldset class="form-section">
+
+                <legend>Identificação do material</legend>
+
+                <div class="form-group">
+
+                    <label for="devolucaoPesquisaMaterial">
+                        Pesquisar material retirado
+                    </label>
+
+                    <input type="search" id="devolucaoPesquisaMaterial" autocomplete="off"
+                        placeholder="Descrição, GMAT ou código interno" disabled>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="devolucaoRetiradaOrigem">
+                        Retirada original *
+                    </label>
+
+                    <select id="devolucaoRetiradaOrigem" required disabled>
+
+                        <option value="">
+                            Selecione uma OS
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="material-form-grid">
+
+                    <div class="form-group">
+
+                        <label for="devolucaoTecnico">
+                            Técnico da retirada
+                        </label>
+
+                        <input id="devolucaoTecnico" class="input-readonly" readonly>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="devolucaoDataRetirada">
+                            Data da retirada
+                        </label>
+
+                        <input id="devolucaoDataRetirada" class="input-readonly" readonly>
+
+                    </div>
+
+                    <div class="form-group campo-completo">
+
+                        <label for="devolucaoLocalizacao">
+                            Localização do material
+                        </label>
+
+                        <input id="devolucaoLocalizacao" class="input-readonly" readonly>
+
+                    </div>
+
+                </div>
+
+            </fieldset>
+
+            <fieldset class="form-section">
+
+                <legend>Quantidades</legend>
+
+                <div class="resumo-movimentacao">
+
+                    <div class="resumo-item">
+
+                        <span>Quantidade retirada</span>
+
+                        <strong id="devolucaoQuantidadeRetirada">
+                            —
+                        </strong>
+
+                    </div>
+
+                    <div class="resumo-item">
+
+                        <span>Já devolvido</span>
+
+                        <strong id="devolucaoQuantidadeDevolvida">
+                            —
+                        </strong>
+
+                    </div>
+
+                    <div class="resumo-item">
+
+                        <span>Disponível para devolução</span>
+
+                        <strong id="devolucaoQuantidadeDisponivel">
+                            —
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <div class="devolucao-quantidade-grid">
+
+                    <div class="form-group">
+
+                        <label for="devolucaoQuantidade">
+                            Quantidade a devolver *
+                        </label>
+
+                        <input id="devolucaoQuantidade" inputmode="decimal" maxlength="16" placeholder="0" required
+                            disabled>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="devolucaoUnidade">
+                            Unidade
+                        </label>
+
+                        <input id="devolucaoUnidade" class="input-readonly" readonly>
+
+                    </div>
+
+                </div>
+
+            </fieldset>
+
+            <div class="form-group">
+
+                <label for="devolucaoJustificativa">
+                    Justificativa *
+                </label>
+
+                <textarea id="devolucaoJustificativa" rows="2"
+                    placeholder="Ex.: Material excedente após execução do serviço" required></textarea>
+
+            </div>
+
+            <p id="devolucaoErro" class="form-erro" role="alert" hidden>
+            </p>
+
+            <div class="dialog-actions">
+
+                <button type="button" id="btnCancelarDevolucao" class="btn-ghost-sm">
+                    Cancelar
+                </button>
+
+                <button type="submit" id="btnConfirmarDevolucao" class="btn-primary" disabled>
+                    Confirmar devolução
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+    <script src="/js/utils.js"></script>
+    <script src="/js/almoxarifado.js"></script>
+</body>
+
+</html>

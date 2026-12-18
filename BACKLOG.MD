@@ -57,31 +57,31 @@ Este documento não representa funcionalidades já implementadas. Consultar [Reg
 | BL-016 | Empresa e contrato genéricos para equipe interna | Previsto |
 | BL-017 | Upload real de anexos na conclusão; acesso autorizado | Previsto |
 | BL-018 | Controle de vigência contratual; bloqueio por vencimento a confirmar | Parcial |
-| BL-019 | Auditoria de alterações relevantes | Previsto |
-| BL-020 | Controlar transições de status | Previsto |
-| BL-021 | Registrar responsável, data e horário do aceite fiscal | Previsto |
+| BL-019 | Auditoria de alterações relevantes | Parcial |
+| BL-020 | Controlar transições de status | Parcial |
+| BL-021 | Registrar responsável, data e horário do aceite fiscal | Concluído |
 | BL-037 | Backup e recuperação dos anexos | Previsto |
-| BL-056 | Encerrar alterações operacionais após aceite fiscal | Previsto |
+| BL-056 | Encerrar alterações operacionais após aceite fiscal | Parcial |
 
 ## Almoxarifado
 
 | ID | Requisito | Situação |
 |---|---|---|
-| BL-027 | Perfil Almoxarife | Previsto |
-| BL-028 | Catálogo de materiais com valor de referência manual | Previsto |
-| BL-029 | Entradas, retiradas, devoluções e ajustes com histórico | Previsto |
-| BL-030 | Vincular toda retirada a uma OS | Previsto |
-| BL-031 | Identificação do técnico por texto livre | Previsto |
+| BL-027 | Perfil Almoxarife | Concluído |
+| BL-028 | Catálogo de materiais com valor de referência manual | Concluído |
+| BL-029 | Entradas, retiradas, devoluções e ajustes com histórico | Parcial |
+| BL-030 | Vincular toda retirada a uma OS | Concluído |
+| BL-031 | Identificação do técnico por texto livre | Concluído |
 | BL-032 | Estoque mínimo e indicação de reposição | Proposto |
 | BL-033 | Relatórios de consumo e custos estimados | Previsto |
 | BL-034 | Dados para planejamento orçamentário anual | Previsto |
 | BL-035 | Exportação para Excel | Proposto |
-| BL-043 | GMAT como referência principal | Previsto |
-| BL-046 | Preservar valor de referência na movimentação | Proposto |
-| BL-057 | Impedir saldo negativo com transações atômicas | Previsto |
-| BL-058 | Quantidades inteiras e fracionárias conforme unidade | Previsto |
-| BL-059 | Permitir retiradas até o aceite fiscal, inclusive OS concluída | Previsto |
-| BL-060 | Agrupar materiais tecnicamente equivalentes com mesmo GMAT e unidade | Previsto |
+| BL-043 | GMAT como referência principal | Parcial |
+| BL-046 | Preservar valor de referência na movimentação | Concluído |
+| BL-057 | Impedir saldo negativo com transações atômicas | Parcial |
+| BL-058 | Quantidades inteiras e fracionárias conforme unidade | Concluído |
+| BL-059 | Permitir retiradas até o aceite fiscal, inclusive OS concluída | Concluído |
+| BL-060 | Agrupar materiais tecnicamente equivalentes com mesmo GMAT e unidade | Pendente |
 
 ## Comunicação interna
 
@@ -159,4 +159,31 @@ As melhorias BL-087, BL-088 e BL-089 foram postergadas para priorizar a entrega 
 
 ## Controle de alterações
 
-Preservar os IDs existentes. Novos requisitos recebem IDs a partir de BL-081. Registrar decisões pendentes antes da implementação do módulo correspondente. Não considerar sugestões aprovadas automaticamente.
+Preservar os IDs existentes. Novos requisitos recebem IDs sequenciais após o maior ID existente. Registrar decisões pendentes antes da implementação do módulo correspondente. Não considerar sugestões aprovadas automaticamente.
+
+
+## Módulo de Almoxarifado — complementações
+
+Revisão de 17/12/2026.
+
+| ID | Requisito | Situação |
+|---|---|---|
+| BL-093 | Unidades distintas de aquisição e estoque com fator de conversão | Concluído |
+| BL-094 | Retirada de múltiplos materiais em um único atendimento | Concluído |
+| BL-095 | Devolução vinculada à retirada original | Concluído |
+| BL-096 | Exibir materiais e custo líquido de referência na OS | Concluído |
+| BL-097 | Interface de histórico geral de movimentações com filtros | Previsto |
+| BL-098 | Indicador consolidado do valor de referência em estoque | Previsto |
+| BL-099 | Bloquear retiradas e devoluções após aceite fiscal | Concluído |
+| BL-100 | Preparar e validar base demonstrativa isolada | Concluído |
+| BL-101 | Testes específicos de concorrência nas movimentações | Previsto |
+
+### Limitações conhecidas
+
+- Histórico de movimentações disponível no backend, sem interface geral de consulta.
+- Valor total do estoque calculável no banco, sem indicador consolidado na interface.
+- Upload efetivo de anexos ainda não implementado.
+- Sincronização automática das demandas ainda não implementada.
+- Regra de encerramento coletivo das OS vinculadas à demanda sujeita à confirmação.
+- Valores de materiais representam referências estimadas, não custos contábeis de aquisição.
+- Homologação institucional permanece pendente.

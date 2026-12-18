@@ -139,7 +139,7 @@ async function login(req, res) {
             });
         }
 
-        if (!['requisitante', 'manutencao', 'administrador'].includes(user.role)) {
+        if (!['requisitante', 'manutencao', 'administrador', 'almoxarife'].includes(user.role)) {
             return res.status(403).json({
                 error: 'Perfil de usuário não autorizado.'
             });

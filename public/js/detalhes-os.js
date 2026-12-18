@@ -163,6 +163,280 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     }
 
+    // ==================================================
+    // MATERIAIS VINCULADOS PELO ALMOXARIFADO
+    // ==================================================
+
+    const formatoQuantidadeMaterial = new Intl.NumberFormat(
+        'pt-BR',
+        {
+            maximumFractionDigits: 3
+        }
+    );
+
+    const formatoCustoMaterial = new Intl.NumberFormat(
+        'pt-BR',
+        {
+            style: 'currency',
+            currency: 'BRL'
+        }
+    );
+
+    function formatarQuantidadeMaterial(valor, unidade) {
+
+        return `${formatoQuantidadeMaterial.format(Number(valor))} ${unidade}`;
+    }
+
+    function formatarCustoMaterial(valor) {
+
+        if (valor === null || valor === undefined) {
+            return 'Não informado';
+        }
+
+        return formatoCustoMaterial.format(Number(valor));
+    }
+
+    async function carregarMateriaisOS() {
+
+        const mensagem = document.getElementById(
+            'materiaisOSMensagem'
+        );
+
+        const conteudo = document.getElementById(
+            'materiaisOSConteudo'
+        );
+
+        const tabela = document.getElementById(
+            'materiaisOSTableBody'
+        );
+
+        const aviso = document.getElementById(
+            'materiaisOSAviso'
+        );
+
+        const rotuloCusto = document.getElementById(
+            'materiaisOSRotuloCusto'
+        );
+
+        const custoTotal = document.getElementById(
+            'materiaisOSCustoTotal'
+        );
+
+        mensagem.hidden = false;
+        mensagem.textContent = 'Carregando materiais...';
+
+        conteudo.hidden = true;
+
+        aviso.hidden = true;
+        aviso.textContent = '';
+
+        tabela.replaceChildren();
+
+        try {
+
+            const response = await fetch(
+                `/api/almoxarifado/os/${encodeURIComponent(osId)}/materiais`,
+                {
+                    cache: 'no-store'
+                }
+            );
+
+            if (!response.ok) {
+
+                throw new Error(
+                    `Falha HTTP ${response.status}`
+                );
+            }
+
+            const dados = await response.json();
+
+            if (
+                !dados.ordem_servico ||
+                String(dados.ordem_servico.id) !== String(osId) ||
+                !Array.isArray(dados.materiais)
+            ) {
+
+                throw new Error(
+                    'Resposta de materiais inválida.'
+                );
+            }
+
+            const materiais = dados.materiais;
+
+            if (materiais.length === 0) {
+
+                mensagem.textContent =
+                    'Nenhum material vinculado a esta OS pelo almoxarifado.';
+
+                return;
+            }
+
+            let totalCentavos = 0n;
+            let possuiCustoConhecido = false;
+
+            const materiaisSemValor = [];
+
+            materiais.forEach(material => {
+
+                const unidade = material.unidade_estoque;
+
+                const quantidadeSemValor =
+                    Number(material.quantidade_sem_valor);
+
+                const custoParcial = quantidadeSemValor > 0;
+
+                const possuiValor =
+                    material.custo_estimado_conhecido !== null &&
+                    material.custo_estimado_conhecido !== undefined;
+
+                if (possuiValor) {
+
+                    const valor =
+                        String(material.custo_estimado_conhecido);
+
+                    if (!/^-?\d+(?:\.\d{1,2})?$/.test(valor)) {
+
+                        throw new Error(
+                            'Valor de material inválido.'
+                        );
+                    }
+
+                    const negativo = valor.startsWith('-');
+
+                    const [inteiro, decimal = ''] =
+                        valor.replace('-', '').split('.');
+
+                    const centavos =
+                        BigInt(inteiro) * 100n +
+                        BigInt(decimal.padEnd(2, '0'));
+
+                    totalCentavos += negativo
+                        ? -centavos
+                        : centavos;
+
+                    possuiCustoConhecido = true;
+                }
+
+                if (custoParcial) {
+
+                    materiaisSemValor.push(
+                        `${material.codigo_interno}: ` +
+                        formatarQuantidadeMaterial(
+                            quantidadeSemValor,
+                            unidade
+                        )
+                    );
+                }
+
+                const identificacao = material.gmat
+                    ? `${material.codigo_interno} | GMAT: ${material.gmat}`
+                    : material.codigo_interno;
+
+                const linha = document.createElement('tr');
+
+                linha.innerHTML = `
+
+                <td>
+
+                    <span class="os-material-identificacao">
+                        ${escapeHTML(material.descricao)}
+                    </span>
+
+                    <span class="os-material-codigo">
+                        ${escapeHTML(identificacao)}
+                    </span>
+
+                </td>
+
+                <td>
+                    ${escapeHTML(
+                    formatarQuantidadeMaterial(
+                        material.quantidade_retirada,
+                        unidade
+                    )
+                )}
+                </td>
+
+                <td>
+                    ${escapeHTML(
+                    formatarQuantidadeMaterial(
+                        material.quantidade_devolvida,
+                        unidade
+                    )
+                )}
+                </td>
+
+                <td class="os-material-consumo">
+                    ${escapeHTML(
+                    formatarQuantidadeMaterial(
+                        material.quantidade_consumida,
+                        unidade
+                    )
+                )}
+                </td>
+
+                <td>
+
+                    ${escapeHTML(
+                    formatarCustoMaterial(
+                        material.custo_estimado_conhecido
+                    )
+                )}
+
+                    ${custoParcial && possuiValor
+                        ? '<span class="os-material-custo-parcial">Valor parcial</span>'
+                        : ''
+                    }
+
+                </td>
+            `;
+
+                tabela.appendChild(linha);
+            });
+
+            rotuloCusto.textContent =
+                materiaisSemValor.length > 0
+                    ? 'Custo estimado conhecido'
+                    : 'Custo estimado dos materiais';
+
+            custoTotal.textContent = possuiCustoConhecido
+
+                ? formatoCustoMaterial.format(
+                    Number(totalCentavos) / 100
+                )
+
+                : 'Não informado';
+
+            if (materiaisSemValor.length > 0) {
+
+                aviso.textContent =
+                    'Estimativa de custo incompleta. ' +
+                    'Quantidades sem valor de referência histórico: ' +
+                    materiaisSemValor.join('; ') +
+                    '.';
+
+                aviso.hidden = false;
+            }
+
+            mensagem.hidden = true;
+            conteudo.hidden = false;
+
+        } catch (error) {
+
+            console.error(
+                'Erro ao carregar materiais da OS:',
+                error
+            );
+
+            conteudo.hidden = true;
+
+            mensagem.hidden = false;
+
+            mensagem.textContent =
+                'Não foi possível carregar os materiais do almoxarifado. Recarregue a página.';
+        }
+    }
+
 
     // --- CARREGAR DADOS DA OS ---
     async function carregarDetalhesOS() {
@@ -207,8 +481,11 @@ document.addEventListener('DOMContentLoaded', async () => {
             // Carrega os contratos e seleciona o da OS atual
             await carregarContratosNoSelect(os.contrato_id);
 
-            // Carrega a timeline de auditoria
-            await carregarHistoricoOS();
+            // Carrega o histórico e os materiais vinculados à OS
+            await Promise.all([
+                carregarHistoricoOS(),
+                carregarMateriaisOS()
+            ]);
 
         } catch (error) {
             console.error(error);
@@ -255,8 +532,11 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (data.os.completed_at) preencherDataConclusao(data.os.completed_at);
             showToast('Ordem de Serviço atualizada com sucesso!', 'success');
 
-            // Atualiza a Timeline imediatamente após salvar sem precisar recarregar a tela inteira
-            carregarHistoricoOS();
+            // Atualiza o histórico e os materiais sem recarregar a página
+            await Promise.all([
+                carregarHistoricoOS(),
+                carregarMateriaisOS()
+            ]);
 
         } catch (error) {
             showToast(error.message, 'error');
@@ -264,4 +544,4 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
 
     carregarDetalhesOS();
-}); 
+});

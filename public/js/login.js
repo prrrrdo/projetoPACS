@@ -6,6 +6,23 @@ document.addEventListener('DOMContentLoaded', async () => {
   const btnOpenForgot = document.getElementById('btnOpenForgot');
   const toastContainer = document.getElementById('toastContainer');
 
+   function obterPaginaInicial(role) {
+    switch (role) {
+      case 'administrador':
+      case 'manutencao':
+        return '/manutencao.html';
+
+      case 'almoxarife':
+        return '/almoxarifado.html';
+
+      case 'requisitante':
+        return '/requisitante.html';
+
+      default:
+        return '/login.html';
+    }
+  }
+
   function showToast(message, type = 'success') {
     const toast = document.createElement('div');
     toast.className = `toast toast-${type}`;
@@ -25,7 +42,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const me = await fetch('/api/me');
     if (me.ok) {
       const data = await me.json();
-      window.location.replace(['manutencao', 'administrador'].includes(data.user.role) ? '/manutencao.html' : '/requisitante.html');
+      window.location.replace(obterPaginaInicial(data.user.role));
       return;
     }
   } catch (_) {}
@@ -53,7 +70,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         localStorage.removeItem('sigmah_user');
         showToast('Login realizado com sucesso! Redirecionando...', 'success');
         setTimeout(() => {
-          window.location.href = ['manutencao', 'administrador'].includes(data.user.role) ? '/manutencao.html' : '/requisitante.html';
+          window.location.href = obterPaginaInicial(data.user.role);
         }, 500);
       } catch (error) {
         showToast(error.message, 'error');

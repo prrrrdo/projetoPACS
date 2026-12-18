@@ -11,27 +11,6 @@
 
 /* Navegação */
 
-.module-nav {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 24px;
-    border-bottom: 1px solid var(--border);
-}
-
-.module-nav a {
-    padding: 12px 18px;
-    color: var(--text-muted);
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 500;
-    border-bottom: 2px solid transparent;
-}
-
-.module-nav a:hover,
-.module-nav a.active {
-    color: var(--text-main);
-    border-bottom-color: var(--primary);
-}
 
 .contratos-heading {
     display: flex;
@@ -263,10 +242,6 @@
     cursor: not-allowed;
 }
 
-.app-footer {
-    margin-top: 24px;
-    font-size: 13px;
-}
 
 /* Responsividade */
 

@@ -95,9 +95,67 @@ As etapas 4.8.2, 4.8.3 e 4.8.4 foram parcialmente atendidas pelo desenvolvimento
 
 ### Próxima prioridade
 
-Desenvolvimento do módulo de Almoxarifado, correspondente à etapa 4.8.5.
+Módulo de Almoxarifado desenvolvido. Próxima prioridade a definir após a apresentação e avaliação dos usuários.
 
 A ordem de implementação foi ajustada para priorizar a disponibilização de funcionalidades operacionais, sem descartar os requisitos anteriores.
 
 Todas as alterações permanecem restritas ao ambiente de desenvolvimento. A integração à branch main e a implantação institucional dependem de homologação e autorização.
 :::
+
+
+### Módulo de Almoxarifado — Etapa 4.8.5
+
+Consolidação funcional em 17/12/2026.
+
+Entregas realizadas:
+
+- Migrações versionadas 003_almoxarifado.sql e 004_almoxarifado_atendimentos.sql.
+- Implementação inicial do perfil Almoxarife.
+- Cadastro, consulta e edição de materiais.
+- Controle de unidades de aquisição e estoque.
+- Conversão de unidades e fracionamento.
+- Entradas, retiradas, devoluções, perdas e ajustes.
+- Histórico persistente de movimentações.
+- Retiradas em lote vinculadas às OS.
+- Preservação dos valores de referência nas movimentações.
+- Consulta dos materiais e custos líquidos nas OS.
+- Bloqueio de retiradas e devoluções após aceite fiscal.
+- Controle de transições de conclusão e aceite fiscal.
+- Integração visual e navegação entre módulos.
+
+Situação: núcleo funcional implementado e validado em desenvolvimento, com complementações e homologação ainda pendentes.
+
+### Preparação da base demonstrativa
+
+Concluída em 17/12/2026.
+
+- Backup da base anterior criado e restaurado com sucesso.
+- Limpeza controlada dos registros operacionais de teste.
+- Preservação do administrador existente.
+- Cadastro de 12 usuários, 8 contratos e 60 materiais.
+- Cadastro de 30 demandas e 25 ordens de serviço.
+- Registro de 60 históricos de OS.
+- Registro de 98 movimentações de almoxarifado.
+- Validação dos saldos e custos líquidos.
+- Validação visual dos recursos implementados.
+- Backup definitivo criado e restaurado com sucesso em banco separado.
+
+Os registros operacionais demonstrativos são fictícios. Eventuais referências a empresas existentes não representam validação de dados contratuais reais.
+
+Os backups permanecem fora do repositório Git.
+
+### Pendências identificadas
+
+- Interface de histórico geral de movimentações.
+- Indicador consolidado do valor de referência em estoque.
+- Upload efetivo e armazenamento protegido dos anexos.
+- Sincronização automática das demandas.
+- Testes específicos de concorrência.
+- Homologação completa de permissões.
+- Demais requisitos anteriores ainda não implementados.
+
+### Próximas etapas
+
+Após a apresentação, avaliar o retorno dos usuários e definir a prioridade entre as complementações do almoxarifado, demandas e OS, relatórios, ramais e demais módulos previstos.
+
+Nenhuma alteração institucional ou integração à branch main está autorizada por esta consolidação.
