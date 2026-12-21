@@ -30,3 +30,23 @@ coverage/
 
 # Certificados locais de desenvolvimento
 /nginx/ssl/
+
+# Chaves privadas e certificados locais
+*.pem
+*.key
+*.crt
+*.pfx
+*.p12
+
+# Configuracao efetiva de producao
+/compose.production.yml
+
+# Exportacoes SQL, preservando as migracoes
+*.sql
+!/migrations/**/*.sql
+
+# Arquivos compactados e imagens exportadas
+*.tar
+*.tar.gz
+*.zip
+*.7z

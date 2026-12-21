@@ -44,3 +44,28 @@ docker-compose.yml
 # Git Worktree e infraestrutura local
 .git
 nginx/
+
+# Chaves privadas e certificados
+**/*.pem
+**/*.key
+**/*.crt
+**/*.pfx
+**/*.p12
+
+# Configuracoes de producao
+compose.production.yml
+compose.production.example.yml
+
+# Exportacoes SQL, preservando as migracoes
+**/*.sql
+!migrations/**/*.sql
+
+# Arquivos compactados e imagens exportadas
+**/*.tar
+**/*.tar.gz
+**/*.zip
+**/*.7z
+
+# Documentacao do projeto
+**/*.md
+**/*.MD
