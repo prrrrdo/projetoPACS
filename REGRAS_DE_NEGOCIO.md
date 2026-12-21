@@ -1,8 +1,8 @@
-# PACS-Intranet — Regras de negócio
+# SIGMaH — Regras de negócio
 
-Etapa 4.7 — 14/12/2026. Escopo: manutenção predial. Referências: [Backlog](BACKLOG.md) e [Roadmap](ROADMAP.md).
+Planejamento inicial da etapa 4.7 em 14/12/2026. Consolidação da primeira versão operacional em dezembro de 2026. Escopo: manutenção predial. Referências: [Backlog](BACKLOG.MD) e [Roadmap](ROADMAP.md).
 
-## 1. Regras consolidadas
+## 1. Regras de negócio planejadas
 
 | ID | Regra |
 |---|---|
@@ -145,7 +145,7 @@ A tabela empresas e seus relacionamentos legados serão mantidos temporariamente
 
 A administração de contratos por outros departamentos permanece fora do escopo imediato.
 
-## 4. Demandas e OS
+## 4. Demandas e OS — planejamento
 
 Fluxo: requisitante abre demanda; manutenção analisa e abre OS; equipe executa; manutenção ou supervisor autorizado conclui com anexos; manutenção realiza aceite fiscal; sistema sincroniza demanda.
 
@@ -169,7 +169,7 @@ Aberta; Em Andamento; Aguardando Peças; Pendente; Concluída; Aprovada (denomin
 
 Substituir campo textual por seletor de arquivos e upload real. Validar formato, tamanho e autorização; armazenar em volume persistente, com metadados e acesso protegido. Integrar arquivos ao backup. PDF e imagens, quantidade de arquivos e limites são propostas a confirmar. Preservar registros históricos de anexos textuais sem fingir que existem arquivos correspondentes.
 
-## 5. Almoxarifado
+## 5. Almoxarifado — planejamento inicial
 
 Cadastro: GMAT, código interno, descrição, categoria, unidade, saldo calculado, valor unitário manual, localização, observações e situação. Estoque mínimo é melhoria proposta. Agrupar marcas diferentes somente quando tecnicamente equivalentes, com mesmo GMAT e unidade. Não incluir número de série, fabricante/modelo obrigatório ou Part Number nesta versão.
 
@@ -179,13 +179,13 @@ O almoxarife consulta todas as OS ainda não aprovadas, inclusive Concluída, se
 
 Relatórios: consumo por período, GMAT, material, categoria, OS, técnico, empresa e contrato; custo estimado para orçamento anual. Valor manual não equivale a custo contábil de aquisição. Preservação do valor histórico e exportação Excel são propostas. A manutenção deverá consultar materiais vinculados à OS.
 
-## 6. Post-its e comunicação
+## 6. Post-its e comunicação — planejamento
 
 Quadro interno da manutenção separado dos quadros das terceirizadas. Cada empresa tem seu próprio quadro, compartilhado entre seus supervisores de diferentes dias e turnos. Supervisor não visualiza, edita ou arquiva avisos da manutenção ou de outra empresa. Compartilhar demandas não significa compartilhar avisos.
 
 Criação rápida, edição e arquivamento por integrantes autorizados; identificação do autor e data/hora. Isolamento no backend, inclusive consultas diretas por ID. Avisos privados individuais não previstos inicialmente; compartilhamento de todos os avisos entre supervisores da mesma empresa é a proposta padrão. Cores, fixação, expiração e histórico detalhado são sugestões. Quadros de requisitantes e almoxarifes ainda precisam de definição; não conceder acesso automaticamente.
 
-## 7. Ramais e interface
+## 7. Ramais e interface — planejamento
 
 Ramais: número, setor e nome da pessoa; pesquisa pelos três campos. Administrador e Manutenção adicionam, editam e removem. Consulta por todos os perfis e nome opcional são propostas de interface.
 
@@ -251,4 +251,118 @@ Exemplo: um rolo de cabo de 100 metros pode ser adquirido por rolo e controlado 
 - O indicador financeiro consolidado do estoque ainda não possui interface própria.
 - A homologação completa das permissões e os testes específicos de concorrência permanecem pendentes.
 
-As regras planejadas nas seções anteriores continuam válidas como requisitos de desenvolvimento, sem representar necessariamente funcionalidades já implementadas.
+As regras planejadas nas seções anteriores permanecem como referências de desenvolvimento, exceto quando substituídas por decisões posteriores. Em caso de divergência, as regras implementadas descritas nesta seção prevalecem para a versão operacional.
+
+
+## 10. Consolidação das regras da versão operacional
+
+Referência funcional: commit c5ebd91.
+
+A versão apresentada academicamente e implantada no ambiente institucional utiliza o mesmo código-fonte, com bancos de dados independentes.
+
+As regras planejadas não devem ser interpretadas como funcionalidades disponíveis na versão operacional.
+
+### 10.1. Situação das regras identificadas
+
+| ID | Situação | Observação |
+|---|---|---|
+| RN-001 | Implementada | Escopo de manutenção predial. |
+| RN-002 | Parcial | Arquitetura modular existente; expansão futura. |
+| RN-003 | Prevista | Acumulação de perfis ainda não implementada integralmente. |
+| RN-004 | Parcial | Administração de contratos implementada; administração completa de usuários pendente. |
+| RN-005 | Implementada | Cadastro autônomo do requisitante. |
+| RN-006 | Implementada | Abertura de demandas pelo requisitante. |
+| RN-007 | Implementada | Manutenção e Administrador com permissões operacionais podem abrir OS. |
+| RN-008 | Prevista | Perfil Supervisor ainda não implementado. |
+| RN-009 | Prevista | Isolamento das OS por empresa para o Supervisor. |
+| RN-010 | Implementada | Aceite fiscal pela Manutenção e Administrador com permissões operacionais. |
+| RN-011 | Prevista | Obrigatoriedade de contrato em toda OS. |
+| RN-012 | Prevista | Contrato genérico para equipe interna. |
+| RN-013 | Prevista | Sincronização automática entre demandas e OS. |
+| RN-014 | Parcial | Campo textual de anexo obrigatório; upload efetivo pendente. |
+| RN-015 | Implementada | Retirada de material vinculada à OS. |
+| RN-016 | Implementada | Retirada permitida até o aceite fiscal. |
+| RN-017 | Implementada | Identificação textual do técnico. |
+| RN-018 | Parcial | GMAT disponível no cadastro de materiais. |
+| RN-019 | Implementada | Valor unitário de referência informado manualmente. |
+| RN-020 | Prevista | Isolamento dos quadros de avisos. |
+| RN-021 | Prevista | Administração dos avisos por integrantes autorizados. |
+| RN-022 | Prevista | Administração de ramais. |
+| RN-023 | Prevista | Página inicial integrada aos quadros de avisos. |
+| RN-024 | Prevista | Temas claro e escuro. |
+| RN-025 | Implementada | Ausência de troca obrigatória de senha no primeiro acesso. |
+
+### 10.2. Autenticação e autorização
+
+- O cadastro autônomo de requisitantes permanece disponível.
+- A troca de senha no primeiro acesso não é obrigatória.
+- A autenticação utiliza sessões persistidas no PostgreSQL.
+- O acesso às operações é controlado por perfis.
+- O Administrador possui permissões operacionais da Manutenção e permissões administrativas de Contratos.
+- O perfil Supervisor permanece previsto.
+- A matriz de permissões da seção 2 representa o planejamento, não uma matriz integralmente homologada da versão operacional.
+
+### 10.3. Demandas e ordens de serviço
+
+- O requisitante pode abrir e acompanhar suas próprias demandas.
+- A manutenção realiza o gerenciamento operacional das demandas e OS.
+- A obrigatoriedade de contrato em toda OS ainda não foi implementada integralmente.
+- A conclusão técnica da OS antecede o aceite fiscal.
+- O status Concluída representa a conclusão técnica.
+- O status Finalizada representa o aceite fiscal.
+- Após o aceite fiscal, a OS não pode retornar aos estados operacionais.
+- O histórico registra as transições e seus responsáveis.
+- A sincronização automática entre demandas e OS permanece pendente.
+- O campo de anexo é textual; não existe upload efetivo de arquivos nesta versão.
+
+### 10.4. Contratos
+
+As regras implementadas do módulo de Contratos estão descritas na seção 3.
+
+- O contrato constitui a referência principal da prestação de serviços.
+- Os dados da empresa são cadastrados no próprio contrato.
+- O Administrador pode cadastrar e editar contratos.
+- A Manutenção pode consultar contratos.
+- Os alertas de vigência são apresentados visualmente.
+- Não há bloqueio automático de OS por vencimento contratual.
+- Não há envio automático de notificações de vencimento.
+- A exclusão de contratos não está disponível.
+
+### 10.5. Almoxarifado
+
+As regras implementadas do módulo de Almoxarifado estão descritas na seção 9.
+
+Em particular, ficam superadas as disposições anteriores que tratavam como indefinidas ou propostas as seguintes regras:
+
+- Bloqueio de retiradas e devoluções após aceite fiscal.
+- Preservação do valor unitário de referência nas movimentações.
+- Utilização do valor original da retirada nas devoluções.
+- Consulta dos materiais vinculados à OS pela Manutenção.
+- Cálculo do custo líquido de referência dos materiais utilizados na OS.
+
+Permanecem pendentes a interface de histórico geral, o indicador consolidado do valor em estoque e os testes específicos de concorrência.
+
+### 10.6. Funcionalidades futuras
+
+Permanecem como requisitos de evolução, conforme o backlog:
+
+- Perfil Supervisor e isolamento organizacional.
+- Administração completa de usuários e acumulação de perfis.
+- Obrigatoriedade de contrato em toda OS.
+- Contrato padrão para equipe interna.
+- Upload efetivo de anexos.
+- Sincronização automática de demandas.
+- Relatórios consolidados.
+- Quadros de avisos.
+- Módulo de ramais.
+- Temas claro e escuro.
+
+As decisões pendentes deverão ser confirmadas antes da implementação.
+
+### 10.7. Limites desta consolidação
+
+Esta atualização documenta o comportamento funcional conhecido da versão operacional.
+
+Não substitui a homologação completa das permissões, a auditoria de segurança, os testes de concorrência ou a validação institucional.
+
+Nenhuma regra de negócio é modificada no código-fonte por esta atualização documental.
