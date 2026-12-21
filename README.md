@@ -249,3 +249,24 @@ Os dados utilizados nas demonstrações acadêmicas são fictícios e não repre
 O SIGMaH constitui um projeto de aplicação prática dos conhecimentos adquiridos no curso de Análise e Desenvolvimento de Sistemas, integrando levantamento de requisitos, desenvolvimento web, banco de dados, arquitetura de software, segurança, infraestrutura e implantação.
 
 O projeto busca contribuir para a organização dos processos de manutenção em unidades públicas de saúde, com possibilidade de evolução modular conforme as necessidades identificadas.
+
+## Documentação complementar e infraestrutura
+
+| Arquivo | Finalidade |
+| --- | --- |
+| [DESENVOLVIMENTO.md](DESENVOLVIMENTO.md) | Configuração e operação do ambiente de desenvolvimento |
+| [IMPLANTACAO.md](IMPLANTACAO.md) | Registro da primeira implantação institucional |
+| [VALIDACOES.md](VALIDACOES.md) | Registro das validações técnicas e funcionais |
+| [ROADMAP.md](ROADMAP.md) | Evolução e planejamento do projeto |
+| [BACKLOG.MD](BACKLOG.MD) | Funcionalidades, melhorias e pendências |
+| [REGRAS_DE_NEGOCIO.md](REGRAS_DE_NEGOCIO.md) | Regras implementadas e planejadas |
+| [compose.production.example.yml](compose.production.example.yml) | Modelo Docker Compose de produção |
+| [nginx/production.example.conf](nginx/production.example.conf) | Modelo de proxy reverso e HTTPS |
+| [.env.example](.env.example) | Referência das variáveis de ambiente |
+
+Os modelos de produção não incluem credenciais reais, chaves
+privadas ou bases de dados institucionais.
+
+A referência funcional da primeira versão operacional é o commit
+`c5ebd91`. As atualizações documentais posteriores não representam
+alterações nas funcionalidades implantadas.

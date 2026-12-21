@@ -1,0 +1,54 @@
+# SIGMaH - Modelo de configuracao de producao
+# Referencia funcional: c5ebd91
+# Adaptar ao ambiente institucional antes da utilizacao.
+
+name: pacs-intranet
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD}
+      POSTGRES_DB: pacs_db
+    volumes:
+      - pgdata16:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d pacs_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    image: pacs-intranet:c5ebd91
+    pull_policy: never
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: pacs_app
+      DB_PASSWORD: ${DB_PASSWORD:?Defina DB_PASSWORD}
+      DB_NAME: pacs_db
+      SESSION_SECRET: ${SESSION_SECRET:?Defina SESSION_SECRET}
+    expose:
+      - "3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  nginx:
+    image: nginx:stable-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3445:443"
+    volumes:
+      - ./nginx/production.example.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./nginx/ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - backend
+
+volumes:
+  pgdata16:

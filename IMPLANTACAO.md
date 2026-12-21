@@ -276,3 +276,81 @@ A auditoria abrangente de segurança permanece pendente.
 - [Regras de negócio](REGRAS_DE_NEGOCIO.md)
 
 Esta documentação registra a implantação inicial e orienta sua evolução controlada, sem modificar a infraestrutura institucional existente.
+
+## 15. Modelos versionados de configuração de produção
+
+O repositório disponibiliza os seguintes arquivos de referência:
+
+- `compose.production.example.yml`: modelo Docker Compose de produção.
+- `nginx/production.example.conf`: modelo de proxy reverso e HTTPS.
+- `.env.example`: referência das variáveis de ambiente necessárias.
+
+Os modelos utilizam como referência funcional a imagem
+`pacs-intranet:c5ebd91`, correspondente à primeira versão operacional
+do SIGMaH.
+
+### 15.1. Características da configuração
+
+- PostgreSQL 16 com volume persistente.
+- Backend Node.js executado a partir de imagem versionada.
+- Nginx como proxy reverso com HTTPS.
+- TLS 1.2 e TLS 1.3.
+- Banco de dados e backend sem portas publicadas no host.
+- Acesso HTTPS inicialmente restrito ao loopback, na porta 3445.
+- Credenciais fornecidas por variáveis de ambiente.
+- Verificação de disponibilidade do PostgreSQL por healthcheck.
+- Ausência de vinculação com o código-fonte de desenvolvimento.
+- Reinicialização automática dos serviços.
+
+### 15.2. Requisitos para utilização
+
+Antes da utilização em um ambiente novo, devem ser providenciados:
+
+- Imagem versionada do backend.
+- Credenciais exclusivas do ambiente.
+- Estrutura inicial do banco de dados.
+- Usuário de banco `pacs_app` e respectivas permissões.
+- Certificado e chave privada HTTPS.
+- Configuração de domínio, rede e firewall autorizada pela TI.
+- Validação operacional em ambiente isolado.
+
+O domínio `sigmah.example.invalid` é ilustrativo e deve ser
+substituído pelo domínio autorizado.
+
+O modelo não deve ser executado diretamente sobre uma implantação
+existente. O nome do projeto e do volume pode coincidir com os
+recursos utilizados pelo ambiente institucional.
+
+### 15.3. Validação dos modelos
+
+A sintaxe do Docker Compose pode ser verificada sem iniciar os
+serviços, utilizando o seguinte comando:
+
+    docker compose --env-file .env.example -f compose.production.example.yml config --quiet
+
+Foram verificadas a sintaxe do Compose, a identificação dos serviços,
+as imagens e o volume persistente.
+
+A configuração Nginx ainda depende de validação com certificados
+adequados e ambiente de rede compatível.
+
+Os modelos constituem referências técnicas sanitizadas e não
+representam uma cópia integral ou homologada da configuração
+efetivamente instalada no servidor institucional.
+
+### 15.4. Proteção dos arquivos de configuração
+
+O arquivo efetivo `compose.production.yml`, os arquivos de
+credenciais, chaves privadas, backups e exportações de dados
+devem permanecer fora do controle de versão.
+
+As regras de `.gitignore` e `.dockerignore` foram reforçadas para
+reduzir o risco de inclusão acidental de arquivos sensíveis.
+
+O backup histórico anteriormente versionado como `pacs_db.sql`
+corresponde, conforme informado pelo responsável pelo projeto,
+a uma base fictícia de desenvolvimento, sem utilização operacional
+atual.
+
+O histórico de commits foi preservado para manter a rastreabilidade
+da evolução do projeto.
