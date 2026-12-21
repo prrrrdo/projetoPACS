@@ -1,8 +1,8 @@
-# PACS-Intranet — Backlog
+# SIGMaH — Backlog
 
-Revisão da etapa 4.7 — 14/12/2026. Planejamento para a branch `develop`.
+Revisão inicial da etapa 4.7 em 14/12/2026. Atualização para consolidação da primeira versão operacional do SIGMaH em dezembro de 2026.
 
-Este documento não representa funcionalidades já implementadas. Consultar [Regras de negócio](REGRAS_DE_NEGOCIO.md) e [Roadmap](ROADMAP.md).
+Este documento consolida requisitos implementados, parcialmente implementados, previstos e propostas de evolução do sistema. Consultar [Regras de negócio](REGRAS_DE_NEGOCIO.md) e [Roadmap](ROADMAP.md).
 
 **Situações:** Previsto = escopo atual; Proposto = melhoria ainda não aprovada; Pendente = decisão necessária; Futuro = fora do escopo imediato; Retirado = proposta substituída ou descartada. A ordem de execução ainda depende de aprovação; Concluído: requisito implementado e validado.
 - Parcial: requisito parcialmente implementado.
@@ -28,11 +28,11 @@ Este documento não representa funcionalidades já implementadas. Consultar [Reg
 
 | ID | Requisito | Situação |
 |---|---|---|
-| BL-022 | Perfil Administrador | Concluido |
+| BL-022 | Perfil Administrador | Concluído |
 | BL-023 | Painel de usuários, empresas e contratos | Parcial |
 | BL-024 | Cadastro e vinculação de departamentos, sem restringir abertura de demandas | Previsto |
 | BL-038 | Acumulação de perfis; combinações incompatíveis a definir | Previsto |
-| BL-039 | Arquitetura modular sem antecipar outros departamentos | Previsto |
+| BL-039 | Arquitetura modular sem antecipar outros departamentos | Concluído |
 | BL-040 | Separar perfis, permissões e vínculo organizacional | Previsto |
 | BL-049 | Criar, editar, desativar usuários e redefinir senhas | Previsto |
 | BL-050 | Autorizar operações no backend e adequar interface | Parcial |
@@ -108,7 +108,7 @@ Este documento não representa funcionalidades já implementadas. Consultar [Reg
 | BL-065 | Página inicial com avisos acima e demandas abaixo | Previsto |
 | BL-066 | Menu superior compartilhado | Parcial |
 | BL-067 | Conteúdo e navegação conforme permissões | Parcial |
-| BL-068 | Centralizar estilos e variáveis CSS | Previsto |
+| BL-068 | Centralizar estilos e variáveis CSS | Parcial |
 | BL-069 | Persistir preferência de tema | Proposto |
 
 ## Testes e implantação
@@ -117,8 +117,8 @@ Este documento não representa funcionalidades já implementadas. Consultar [Reg
 |---|---|---|
 | BL-070 | Migrações versionadas de banco | Parcial |
 | BL-071 | Testes integrados, segurança e regressão | Parcial |
-| BL-072 | Adequar backup e recuperação | Previsto |
-| BL-073 | Preparar pacote institucional e rollback após homologação | Previsto |
+| BL-072 | Adequar backup e recuperação | Parcial |
+| BL-073 | Preparar pacote institucional e rollback após homologação | Parcial |
 
 ## Futuro e propostas retiradas
 
@@ -187,3 +187,44 @@ Revisão de 17/12/2026.
 - Regra de encerramento coletivo das OS vinculadas à demanda sujeita à confirmação.
 - Valores de materiais representam referências estimadas, não custos contábeis de aquisição.
 - Homologação institucional permanece pendente.
+
+
+## Consolidação operacional — Dezembro de 2026
+
+A versão funcional de referência corresponde ao commit c5ebd91.
+
+A apresentação acadêmica e a implantação institucional utilizam a mesma versão funcional da aplicação, com bancos de dados independentes.
+
+A implantação foi realizada em 18/12/2026. A identificação exata da imagem em execução deverá ser reconfirmada em acesso posterior ao servidor.
+
+### Complementações de infraestrutura e validação
+
+| ID | Requisito | Situação |
+|---|---|---|
+| BL-102 | Realizar testes de carga e estresse | Previsto |
+| BL-103 | Realizar validação formal de acessibilidade | Previsto |
+| BL-104 | Realizar auditoria abrangente de segurança | Previsto |
+| BL-105 | Realizar piloto operacional e homologação institucional | Previsto |
+| BL-106 | Consolidar e versionar configuração de produção sem credenciais ou informações sensíveis | Parcial |
+
+### Justificativas das situações revisadas
+
+- BL-039: arquitetura monolítica modular implementada, com separação de responsabilidades.
+- BL-068: estilos compartilhados implementados parcialmente.
+- BL-070: migrações versionadas existentes, com complementação das validações pendente.
+- BL-071: testes funcionais, integrados e de regressão realizados parcialmente, sem suíte automatizada consolidada.
+- BL-072: backups e restaurações do PostgreSQL testados. Recuperação completa de anexos e procedimentos operacionais ainda pendentes.
+- BL-073: pacote institucional preparado e utilizado na implantação. Homologação e validação completa de rollback ainda pendentes.
+- BL-106: configuração de produção preparada e utilizada na implantação, com revisão e versionamento ainda pendentes.
+
+### Diretrizes de continuidade
+
+- Preservar a versão implantada.
+- Manter os bancos de dados de desenvolvimento e produção independentes.
+- Utilizar a branch main como referência da versão estável após sua consolidação.
+- Utilizar a branch develop para evolução do sistema.
+- Priorizar novos requisitos mediante avaliação e aprovação.
+- Não considerar implantação técnica como homologação institucional completa.
+- Não publicar credenciais, certificados privados ou bancos de dados institucionais.
+
+Esta revisão possui caráter documental e não implementa novas funcionalidades.
