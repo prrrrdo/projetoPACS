@@ -1,6 +1,6 @@
-# PACS-Intranet — Roadmap de desenvolvimento
+# SIGMaH — Roadmap de desenvolvimento
 
-Etapa 4.7 consolidada em 14/12/2026. Sequência proposta para 4.8, ainda sujeita à aprovação. Referências: [Backlog](BACKLOG.md) e [Regras de negócio](REGRAS_DE_NEGOCIO.md).
+Etapa 4.7 consolidada em 14/12/2026. Sequência proposta para 4.8, ainda sujeita à aprovação. Referências: [Backlog](BACKLOG.MD) e [Regras de negócio](REGRAS_DE_NEGOCIO.md).
 
 ## 1. Ambiente e limites
 
@@ -60,7 +60,7 @@ As etapas 4.8.2 e 4.8.4 compartilham requisitos do Supervisor: primeiro a infrae
 
 Etapas 4.1–4.7 concluídas conforme registros anteriores.
 
-Etapa 4.8 em desenvolvimento na branch develop.
+Etapa 4.8 parcialmente implementada na branch develop, com núcleo funcional do MVP implantado em servidor dedicado.
 
 ### Módulo de Contratos
 
@@ -99,8 +99,7 @@ Módulo de Almoxarifado desenvolvido. Próxima prioridade a definir após a apre
 
 A ordem de implementação foi ajustada para priorizar a disponibilização de funcionalidades operacionais, sem descartar os requisitos anteriores.
 
-Todas as alterações permanecem restritas ao ambiente de desenvolvimento. A integração à branch main e a implantação institucional dependem de homologação e autorização.
-:::
+Na ocasião deste registro, as alterações permaneciam restritas ao ambiente de desenvolvimento. A situação posterior da implantação está registrada na seção 6.
 
 
 ### Módulo de Almoxarifado — Etapa 4.8.5
@@ -132,10 +131,10 @@ Concluída em 17/12/2026.
 - Backup da base anterior criado e restaurado com sucesso.
 - Limpeza controlada dos registros operacionais de teste.
 - Preservação do administrador existente.
-- Cadastro de 12 usuários, 8 contratos e 60 materiais.
-- Cadastro de 30 demandas e 25 ordens de serviço.
-- Registro de 60 históricos de OS.
-- Registro de 98 movimentações de almoxarifado.
+- Preparação de usuários, contratos e materiais fictícios para demonstração.
+- Preparação de demandas e ordens de serviço fictícias.
+- Registro de históricos de ordens de serviço.
+- Registro de movimentações de almoxarifado para demonstração.
 - Validação dos saldos e custos líquidos.
 - Validação visual dos recursos implementados.
 - Backup definitivo criado e restaurado com sucesso em banco separado.
@@ -158,4 +157,120 @@ Os backups permanecem fora do repositório Git.
 
 Após a apresentação, avaliar o retorno dos usuários e definir a prioridade entre as complementações do almoxarifado, demandas e OS, relatórios, ramais e demais módulos previstos.
 
-Nenhuma alteração institucional ou integração à branch main está autorizada por esta consolidação.
+A consolidação funcional não constitui autorização automática para novas alterações institucionais ou integração à branch main.
+
+
+## 6. Consolidação da primeira versão operacional do SIGMaH — Dezembro de 2026
+
+### 6.1. Referências de versionamento
+
+| Referência | Identificação |
+|---|---|
+| Branch institucional anterior | main |
+| Tag institucional anterior | release-6c576d3 |
+| Branch de desenvolvimento | develop |
+| Consolidação de Contratos | 6baa815 |
+| Consolidação funcional do Almoxarifado | c5ebd91 |
+| Atualização da documentação técnica | 094ebd9 |
+
+O commit c5ebd91 constitui a referência funcional da versão apresentada academicamente e implantada no ambiente institucional, conforme informado pelo responsável pelo projeto.
+
+Os commits documentais posteriores não representam, por si só, alterações na versão executada no servidor.
+
+### 6.2. Situação das etapas
+
+| Etapa | Escopo | Situação |
+|---|---|---|
+| 4.1–4.7 | Etapas anteriores | Concluídas conforme registros históricos |
+| 4.8.1 | Fundamentos técnicos | Parcialmente concluída |
+| 4.8.2 | Perfis e administração | Parcialmente concluída |
+| 4.8.3 | Base visual e navegação | Parcialmente concluída |
+| 4.8.4 | Demandas, contratos e OS | Parcialmente concluída |
+| 4.8.5 | Almoxarifado | Núcleo funcional concluído |
+| 4.8.6 | Relatórios | Pendente |
+| 4.8.7 | Avisos | Pendente |
+| 4.8.8 | Ramais | Não implementada |
+| 4.8.9 | Homologação local | Parcialmente realizada |
+| 4.8.10 | Preparação institucional | Parcialmente realizada, com implantação efetuada |
+
+A sequência original foi ajustada para priorizar a entrega do MVP e das funcionalidades de maior relevância operacional.
+
+Os critérios de conclusão originalmente estabelecidos permanecem como referências para a evolução do sistema.
+
+### 6.3. Apresentação acadêmica
+
+A apresentação acadêmica foi realizada em 18/12/2026.
+
+A versão demonstrativa contemplou:
+
+- Autenticação e controle de acesso.
+- Demandas de manutenção.
+- Ordens de serviço.
+- Gestão de contratos.
+- Gestão de materiais de almoxarifado.
+- Integração entre movimentações de materiais e ordens de serviço.
+- Histórico operacional e custos de referência.
+
+A apresentação acadêmica e a implantação institucional utilizam a mesma versão funcional da aplicação, com bancos de dados independentes. Foram utilizados registros fictícios para demonstração das funcionalidades.
+
+As quantidades da base demonstrativa deverão ser confirmadas mediante consulta aos registros finais de validação, caso sejam necessárias como evidência quantitativa.
+
+### 6.4. Implantação em servidor dedicado
+
+Em 18/12/2026, foi realizada a implantação do sistema em servidor Linux dedicado.
+
+Atividades realizadas:
+
+- Preparação do pacote de implantação.
+- Construção e versionamento da imagem da aplicação.
+- Preparação da infraestrutura Docker.
+- Configuração do PostgreSQL.
+- Configuração da camada de acesso com Nginx.
+- Preparação dos arquivos de configuração.
+- Testes de backup e restauração.
+- Verificação da infraestrutura implantada.
+
+A configuração efetivamente executada e a identificação da imagem atualmente em uso deverão ser reconfirmadas em acesso posterior ao servidor.
+
+A implantação técnica não equivale à conclusão da homologação institucional ou do piloto operacional.
+
+### 6.5. Validações realizadas
+
+- Testes funcionais dos módulos implementados.
+- Testes positivos e negativos de operações.
+- Testes de autorização por perfil.
+- Testes de integração entre módulos.
+- Testes de integridade de saldos.
+- Testes de reversão de transações.
+- Testes de bloqueio de movimentações após aceite fiscal.
+- Testes de backup e restauração em banco separado.
+- Validações visuais e funcionais em ambiente de desenvolvimento.
+
+Os testes realizados foram predominantemente manuais, utilizando interfaces, APIs e consultas ao banco de dados.
+
+### 6.6. Validações pendentes
+
+- Testes específicos de concorrência.
+- Testes de carga e estresse.
+- Validação formal de acessibilidade.
+- Auditoria abrangente de segurança.
+- Homologação completa das permissões.
+- Piloto operacional com usuários reais.
+- Homologação institucional.
+- Validação completa dos procedimentos de rollback.
+
+### 6.7. Diretrizes para continuidade
+
+Antes de iniciar novos ciclos de desenvolvimento:
+
+1. Preservar a versão implantada.
+2. Confirmar a configuração efetiva do servidor.
+3. Avaliar o retorno dos usuários.
+4. Revisar e priorizar os requisitos pendentes.
+5. Desenvolver e testar alterações em ambiente independente.
+6. Preparar backups e procedimentos de recuperação.
+7. Autorizar e planejar futuras atualizações institucionais.
+
+A branch main deverá representar a versão estável do sistema, enquanto a branch develop será destinada à evolução das funcionalidades. A promoção de versões deverá preservar as referências históricas do projeto.
+
+Nenhuma nova funcionalidade é implementada por esta atualização documental.
